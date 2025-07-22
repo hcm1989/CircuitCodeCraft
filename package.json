@@ -1,0 +1,5 @@
+{
+  "devDependencies": {
+    "@toolpad/core": "^0.15.0"
+  }
+}

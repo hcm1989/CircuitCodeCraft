@@ -1,0 +1,69 @@
+/* Provide sufficient contrast against Dark background */
+body {
+  background-color: #121212; /* Ensure the entire page has a dark background */
+  color: #ffffff; /* Default text color */
+}
+
+/* Links */
+a {
+  color: #40c4ff; /* Light blue to match */
+}
+
+a:hover {
+  color: #0288d1; /* Darker blue on hover */
+}
+
+/* Focus states for accessibility */
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem #121212, 0 0 0 0.25rem #40c4ff; /* Match accent color */
+}
+
+/* Code blocks */
+code {
+  color: #f06292; /* Pinkish for code, adjusted for dark background */
+  background-color: #1e1e1e; /* Dark background for code */
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+/* Primary button */
+.btn-primary {
+  color: #ffffff;
+  background-color: #40c4ff; /* Light blue */
+  border-color: #40c4ff;
+}
+.btn-primary:hover {
+  background-color: #0288d1; /* Darker blue */
+  border-color: #0288d1;
+}
+
+/* Ensure MUI components respect the dark theme */
+.MuiTypography-root {
+  color: #ffffff; /* Default text color for MUI typography */
+}
+
+.MuiListItemText-secondary {
+  color: #b0bec5 !important; /* Override secondary text color */
+}
+
+.MuiDivider-root {
+  background-color: #424242; /* Darker divider */
+}
+/*
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+code {
+  color: #E01A76;
+}
+
+.btn-primary {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}*/
