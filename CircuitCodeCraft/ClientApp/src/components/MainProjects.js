@@ -6,7 +6,7 @@ import ExpandMore from '@mui/icons-material/ExpandMore';
 import ArrowLeft from '@mui/icons-material/ArrowLeft'; // Added for left arrow
 import ArrowRight from '@mui/icons-material/ArrowRight'; // Added for right arrow
 import { ElectricBolt, Computer, Code } from '@mui/icons-material';
-import {OgooueHvac} from "./projects/cumputer/OgooueHvac";
+import {OgooueHvac} from "./projects/computer/OgooueHvac";
 import { Counter } from './Counter';
 import { FetchData } from './FetchData';
 import { Link } from 'react-router-dom';
