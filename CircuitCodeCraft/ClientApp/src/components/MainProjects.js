@@ -30,6 +30,9 @@ function MainProjectsWithNavigate(props) {
 
     const toggleDrawer = () => {
         setIsDrawerMinimized(!isDrawerMinimized);
+        if (isDrawerMinimized) {
+            setSelectedContent('counter'); // Reset to default content when expanding
+        }
     };
 
     return (
@@ -49,18 +52,19 @@ function MainProjectsWithNavigate(props) {
                 }}
             >
                 <Box sx={{ p: 1, display: 'flex', alignItems: 'center', justifyContent: isDrawerMinimized ? 'center' : 'space-between' }}>
-                    {!isDrawerMinimized && (
                         <NavbarBrand tag={Link} to="/" className="custom-navbar-brand">
                             <img
                                 src="/circuitCodeCraft.ico"
                                 alt="Circuit Code Craft"
-                                style={{ width: 35, height: 30 }}
+                                style={{ width: 33, height: 28, top: 8, position: 'relative'}}
                             />
                         </NavbarBrand>
-                    )}
-                    <IconButton onClick={toggleDrawer} sx={{ color: '#ffffff' }}>
-                        {isDrawerMinimized ? <ArrowRight className="MuiSvgIcon-root" /> : <ArrowLeft className="MuiSvgIcon-root" />}
-                    </IconButton>
+                    
+                   <Box sx={{ position: 'fixed', bottom: 16, left: isDrawerMinimized ? miniDrawerWidth / 2 - 24 : fullDrawerWidth - 40, zIndex: 1301 }}>
+                       <IconButton onClick={toggleDrawer} sx={{ color: '#ffffff' }}>
+                           {isDrawerMinimized ? <ArrowRight className="MuiSvgIcon-root" /> : <ArrowLeft className="MuiSvgIcon-root" />}
+                       </IconButton>
+                   </Box>
                 </Box>
                 <List>
                     {!isDrawerMinimized && (
@@ -143,7 +147,7 @@ function MainProjectsWithNavigate(props) {
                     position: 'fixed',
                     left: isDrawerMinimized ? miniDrawerWidth : fullDrawerWidth,
                     top: 0,
-                    zIndex: 1,  
+                    zIndex: 1,
                     alignSelf: 'stretch',
                 }}
             />
