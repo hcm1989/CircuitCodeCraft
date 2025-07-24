@@ -137,9 +137,13 @@ function MainProjectsWithNavigate(props) {
 
             <Box
                 sx={{
-                    width: '1px',
+                    width: '1px',   
                     backgroundColor: '#8e8c8c',
-                    height: '100vh',
+                    height: '100%',
+                    position: 'fixed',
+                    left: isDrawerMinimized ? miniDrawerWidth : fullDrawerWidth,
+                    top: 0,
+                    zIndex: 1,  
                     alignSelf: 'stretch',
                 }}
             />
