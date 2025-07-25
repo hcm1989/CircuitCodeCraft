@@ -8,7 +8,7 @@ import ArrowRight from '@mui/icons-material/ArrowRight'; // Added for right arro
 import { ElectricBolt, Computer, Code } from '@mui/icons-material';
 import {OgooueHvac} from "./projects/cumputer/OgooueHvac";
 import { Counter } from './Counter';
-import { FetchData } from './FetchData';
+import { FetchData } from './FetchData.css';
 import { Link } from 'react-router-dom';
 import { NavbarBrand } from 'reactstrap';
 import './MainProjects.css';

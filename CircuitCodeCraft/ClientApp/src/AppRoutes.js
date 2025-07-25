@@ -1,5 +1,5 @@
 import { Counter } from "./components/Counter";
-import { FetchData } from "./components/FetchData";
+import { FetchData } from "./components/FetchData.css";
 import { Home } from "./components/Home";
 import { MainProjects } from "./components/MainProjects";
 import {OgooueHvac} from "./components/projects/cumputer/OgooueHvac";

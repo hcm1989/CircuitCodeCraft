@@ -24,7 +24,7 @@ export class OgooueHvac extends Component{
                         Energy Management System For an HVAC!
                     </Typography>
                 </Box>
-                <Typography align="justify" sx={{ fontSize: '1rem', textIndent: '2em', lineHeight: 2}}>
+                <Typography  variant="body1" align="justify" sx={{ textIndent: '2em', lineHeight: 2}}>
                     The purpose of this project is to use Industry 4.0 technologies to optimize energy
                     consumption in HVAC (Heating, Ventilation, and Ar Conditioning) systems. The goal is to improve the
                     construction process of building HVAC panels, as shown in Figure 1, making them more energy-efficient 
@@ -42,7 +42,7 @@ export class OgooueHvac extends Component{
                 </figure>
                 
                 
-                <Typography align="justify" sx={{ fontSize: '1rem', textIndent: '2em', lineHeight: 2 }}>
+                <Typography  variant="body1" align="justify" sx={{ textIndent: '2em', lineHeight: 2 }}>
                     A prototype HVAC panel energy management system was developed, and it ots block diagram is shown in Figure 2.
                     The system comprises one or more Remote Modules, based on the ESP32-S2 microcontroller, and a Central Unit,
                     consisting of a Raspberry Pi equipped with a 7-inch touchscreen. The Central Unit communicates with the Remote 
