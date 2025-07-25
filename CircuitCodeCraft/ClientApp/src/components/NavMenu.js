@@ -25,6 +25,7 @@ export class NavMenu extends Component {
     return (
       <header>
         <Navbar className="navbar-expand-sm navbar-toggleable-sm ng-white box-shadow mb-3" container light>
+          <NavbarToggler onClick={this.toggleNavbar} className="mr-2" />
           <NavbarBrand tag={Link} to="/" className="custom-navbar-brand">
             <img
                 src="/circuitCodeCraft.ico"
@@ -32,7 +33,7 @@ export class NavMenu extends Component {
                 style={{ width: 35, height: 30}}
             />
           </NavbarBrand>
-          <NavbarToggler onClick={this.toggleNavbar} className="mr-2" />
+          
           <Collapse className="d-sm-inline-flex flex-sm-row-reverse" isOpen={!this.state.collapsed} navbar>
             <ul className="navbar-nav flex-grow">
               <NavItem>
