@@ -9,7 +9,7 @@
 .custom-navbar-brand {
   color: #ffffff !important;        /* White text */
   text-decoration: none;
- 
+
 }
 
 .custom-navbar-brand:hover {
@@ -32,33 +32,4 @@ html {
 
 .navbar-toggler-icon {
   filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%);
-}
-.navbar-nav.vertical-nav {
-  flex-direction: column !important;
-}
-
-.navbar-nav.vertical-nav .nav-item {
-  width: 100%;
-  text-align: center;
-}
-
-.navbar-nav.vertical-nav .nav-link {
-  padding: 10px 0;
-  width: 100%;
-}
-
-.custom-navbar-brand {
-  display: flex;
-  align-items: center;
-}
-
-@media (max-width: 576px) {
-  .navbar-nav.vertical-nav {
-    background-color: #343a40; /* Match navbar background for consistency */
-    padding: 10px 0;
-  }
-
-  .navbar-nav.vertical-nav .nav-link {
-    color: #fff !important; /* Ensure text is visible */
-  }
 }

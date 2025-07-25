@@ -6,9 +6,9 @@ import ExpandMore from '@mui/icons-material/ExpandMore';
 import ArrowLeft from '@mui/icons-material/ArrowLeft'; // Added for left arrow
 import ArrowRight from '@mui/icons-material/ArrowRight'; // Added for right arrow
 import { ElectricBolt, Computer, Code } from '@mui/icons-material';
-import {OgooueHvac} from "./projects/cumputer/OgooueHvac";
+import {OgooueHvac} from "./projects/computer/OgooueHvac";
 import { Counter } from './Counter';
-import { FetchData } from './FetchData.css';
+import { FetchData } from './FetchData';
 import { Link } from 'react-router-dom';
 import { NavbarBrand } from 'reactstrap';
 import './MainProjects.css';
@@ -52,19 +52,19 @@ function MainProjectsWithNavigate(props) {
                 }}
             >
                 <Box sx={{ p: 1, display: 'flex', alignItems: 'center', justifyContent: isDrawerMinimized ? 'center' : 'space-between' }}>
-                        <NavbarBrand tag={Link} to="/" className="custom-navbar-brand">
-                            <img
-                                src="/circuitCodeCraft.ico"
-                                alt="Circuit Code Craft"
-                                style={{ width: 33, height: 28, top: 8, position: 'relative'}}
-                            />
-                        </NavbarBrand>
-                    
-                   <Box sx={{ position: 'fixed', bottom: 16, left: isDrawerMinimized ? miniDrawerWidth / 2 - 24 : fullDrawerWidth - 40, zIndex: 1301 }}>
-                       <IconButton onClick={toggleDrawer} sx={{ color: '#ffffff' }}>
-                           {isDrawerMinimized ? <ArrowRight className="MuiSvgIcon-root" /> : <ArrowLeft className="MuiSvgIcon-root" />}
-                       </IconButton>
-                   </Box>
+                    <NavbarBrand tag={Link} to="/" className="custom-navbar-brand">
+                        <img
+                            src="/circuitCodeCraft.ico"
+                            alt="Circuit Code Craft"
+                            style={{ width: 33, height: 28, top: 8, position: 'relative'}}
+                        />
+                    </NavbarBrand>
+
+                    <Box sx={{ position: 'fixed', bottom: 16, left: isDrawerMinimized ? miniDrawerWidth / 2 - 24 : fullDrawerWidth - 40, zIndex: 1301 }}>
+                        <IconButton onClick={toggleDrawer} sx={{ color: '#ffffff' }}>
+                            {isDrawerMinimized ? <ArrowRight className="MuiSvgIcon-root" /> : <ArrowLeft className="MuiSvgIcon-root" />}
+                        </IconButton>
+                    </Box>
                 </Box>
                 <List>
                     {!isDrawerMinimized && (
@@ -141,7 +141,7 @@ function MainProjectsWithNavigate(props) {
 
             <Box
                 sx={{
-                    width: '1px',   
+                    width: '1px',
                     backgroundColor: '#8e8c8c',
                     height: '100%',
                     position: 'fixed',

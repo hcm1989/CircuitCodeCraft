@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import './FetchData.css';
 
 export class FetchData extends Component {
   static displayName = FetchData.name;
@@ -15,7 +14,7 @@ export class FetchData extends Component {
 
   static renderForecastsTable(forecasts) {
     return (
-        <table className="table table-striped responsive-table" aria-labelledby="tableLabel">
+        <table className="table table-striped" aria-labelledby="tableLabel">
           <thead>
           <tr>
             <th>Date</th>
@@ -27,10 +26,10 @@ export class FetchData extends Component {
           <tbody>
           {forecasts.map(forecast =>
               <tr key={forecast.date}>
-                <td data-label="Date">{forecast.date}</td>
-                <td data-label="Temp. (C)">{forecast.temperatureC}</td>
-                <td data-label="Temp. (F)">{forecast.temperatureF}</td>
-                <td data-label="Summary">{forecast.summary}</td>
+                <td>{forecast.date}</td>
+                <td>{forecast.temperatureC}</td>
+                <td>{forecast.temperatureF}</td>
+                <td>{forecast.summary}</td>
               </tr>
           )}
           </tbody>

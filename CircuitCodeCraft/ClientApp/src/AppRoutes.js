@@ -1,8 +1,8 @@
 import { Counter } from "./components/Counter";
-import { FetchData } from "./components/FetchData.css";
+import { FetchData } from "./components/FetchData";
 import { Home } from "./components/Home";
 import { MainProjects } from "./components/MainProjects";
-import {OgooueHvac} from "./components/projects/cumputer/OgooueHvac";
+import {OgooueHvac} from "./components/projects/computer/OgooueHvac";
 
 const AppRoutes = [
   {
