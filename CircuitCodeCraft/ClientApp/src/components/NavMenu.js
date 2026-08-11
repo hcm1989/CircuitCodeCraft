@@ -46,7 +46,7 @@ export class NavMenu extends Component {
                   <NavLink tag={Link} className="text-light" to="/main-projects">Projects</NavLink>
                 </NavItem>
                 <NavItem>
-                  <NavLink tag={Link} className="text-light" to="/counter">Counter</NavLink>
+                  <NavLink tag={Link} className="text-light" to="/ogooueHvac">Counter</NavLink>
                 </NavItem>
               </ul>
             </Collapse>

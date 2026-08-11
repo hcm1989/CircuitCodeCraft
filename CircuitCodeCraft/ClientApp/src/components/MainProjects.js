@@ -1,18 +1,21 @@
-﻿import React, { useState } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Box, Drawer, List, ListItemButton, ListItemIcon, ListItemText, Typography, Collapse, IconButton } from '@mui/material';
 import Divider from '@mui/material/Divider';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
-import ArrowLeft from '@mui/icons-material/ArrowLeft'; // Added for left arrow
-import ArrowRight from '@mui/icons-material/ArrowRight'; // Added for right arrow
+import ArrowLeft from '@mui/icons-material/ArrowLeft';
+import ArrowRight from '@mui/icons-material/ArrowRight';
+import MenuIcon from '@mui/icons-material/Menu';
+import AppBar from '@mui/material/AppBar';
+import Toolbar from '@mui/material/Toolbar';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import { ElectricBolt, Computer, Code } from '@mui/icons-material';
-import {OgooueHvac} from "./projects/computer/OgooueHvac";
+import { OgooueHvac } from "./projects/computer/OgooueHvac";
 import { Counter } from './Counter';
 import { FetchData } from './FetchData';
 import { Link } from 'react-router-dom';
 import { NavbarBrand } from 'reactstrap';
 import './MainProjects.css';
-
 
 export { MainProjectsWithNavigate as MainProjects };
 
@@ -23,27 +26,48 @@ function MainProjectsWithNavigate(props) {
     const [openReports, setOpenReports] = useState(false);
     const [selectedContent, setSelectedContent] = useState('counter');
     const [isDrawerMinimized, setIsDrawerMinimized] = useState(false);
+    const [drawerOpen, setDrawerOpen] = useState(false);
+
+    const isMobile = useMediaQuery('(max-width: 768px)');
 
     const handleReportsClick = () => {
         setOpenReports(!openReports);
     };
 
-    const toggleDrawer = () => {
+    const toggleMinimize = () => {
         setIsDrawerMinimized(!isDrawerMinimized);
         if (isDrawerMinimized) {
-            setSelectedContent('counter'); // Reset to default content when expanding
+            setSelectedContent('counter');
+        }
+    };
+
+    const handleDrawerClose = () => {
+        setDrawerOpen(false);
+    };
+
+    const handleDrawerOpen = () => {
+        setDrawerOpen(true);
+    };
+
+    // Close drawer on mobile when selecting a submenu item
+    const handleSubmenuClick = (content) => {
+        setSelectedContent(content);
+        if (isMobile) {
+            setDrawerOpen(false);
         }
     };
 
     return (
         <Box sx={{ display: 'flex', height: '100vh', backgroundColor: '#121212', color: '#ffffff' }}>
             <Drawer
-                variant="permanent"
+                variant={isMobile ? 'temporary' : 'permanent'}
+                open={isMobile ? drawerOpen : true}
+                onClose={isMobile ? handleDrawerClose : undefined}
                 sx={{
-                    width: isDrawerMinimized ? miniDrawerWidth : fullDrawerWidth,
+                    width: isMobile ? fullDrawerWidth : (isDrawerMinimized ? miniDrawerWidth : fullDrawerWidth),
                     flexShrink: 0,
                     '& .MuiDrawer-paper': {
-                        width: isDrawerMinimized ? miniDrawerWidth : fullDrawerWidth,
+                        width: isMobile ? fullDrawerWidth : (isDrawerMinimized ? miniDrawerWidth : fullDrawerWidth),
                         boxSizing: 'border-box',
                         backgroundColor: '#121212',
                         color: '#ffffff',
@@ -51,20 +75,16 @@ function MainProjectsWithNavigate(props) {
                     },
                 }}
             >
-                <Box sx={{ p: 1, display: 'flex', alignItems: 'center', justifyContent: isDrawerMinimized ? 'center' : 'space-between' }}>
-                    <NavbarBrand tag={Link} to="/" className="custom-navbar-brand">
-                        <img
-                            src="/circuitCodeCraft.ico"
-                            alt="Circuit Code Craft"
-                            style={{ width: 33, height: 28, top: 8, position: 'relative'}}
-                        />
-                    </NavbarBrand>
-
-                    <Box sx={{ position: 'fixed', bottom: 16, left: isDrawerMinimized ? miniDrawerWidth / 2 - 24 : fullDrawerWidth - 40, zIndex: 1301 }}>
-                        <IconButton onClick={toggleDrawer} sx={{ color: '#ffffff' }}>
-                            {isDrawerMinimized ? <ArrowRight className="MuiSvgIcon-root" /> : <ArrowLeft className="MuiSvgIcon-root" />}
-                        </IconButton>
-                    </Box>
+                <Box sx={{ p: 1, display: 'flex', alignItems: 'center', justifyContent: isDrawerMinimized ? 'center' : 'flex-start' }}>
+                    {!isMobile && (
+                        <NavbarBrand tag={Link} to="/" className="custom-navbar-brand">
+                            <img
+                                src="/circuitCodeCraft.ico"
+                                alt="Circuit Code Craft"
+                                style={{ width: 33, height: 28, top: 8, position: 'relative' }}
+                            />
+                        </NavbarBrand>
+                    )}
                 </Box>
                 <List>
                     {!isDrawerMinimized && (
@@ -74,7 +94,7 @@ function MainProjectsWithNavigate(props) {
                     )}
                     <ListItemButton
                         selected={selectedContent === 'electrical'}
-                        onClick={() => setSelectedContent('electrical')}
+                        onClick={() => handleSubmenuClick('electrical')}
                         className="menu-item"
                         sx={{ mx: isDrawerMinimized ? 0 : 1, justifyContent: isDrawerMinimized ? 'center' : 'flex-start' }}
                     >
@@ -101,7 +121,7 @@ function MainProjectsWithNavigate(props) {
                                 <ListItemButton
                                     className="submenu-item"
                                     sx={{ pl: 1, mx: 6 }}
-                                    onClick={() => setSelectedContent('ogooueHvac')}
+                                    onClick={() => handleSubmenuClick('ogooueHvac')}
                                     selected={selectedContent === 'ogooueHvac'}
                                 >
                                     <ListItemText primary="Ogooué HVAC" />
@@ -109,7 +129,7 @@ function MainProjectsWithNavigate(props) {
                                 <ListItemButton
                                     className="submenu-item"
                                     sx={{ pl: 1, mx: 6 }}
-                                    onClick={() => setSelectedContent('counter')}
+                                    onClick={() => handleSubmenuClick('counter')}
                                     selected={selectedContent === 'counter'}
                                 >
                                     <ListItemText primary="Traffic" />
@@ -117,7 +137,7 @@ function MainProjectsWithNavigate(props) {
                                 <ListItemButton
                                     className="submenu-item"
                                     sx={{ pl: 1, mx: 6 }}
-                                    onClick={() => setSelectedContent('fetchData')}
+                                    onClick={() => handleSubmenuClick('fetchData')}
                                     selected={selectedContent === 'fetchData'}
                                 >
                                     <ListItemText primary="Smart Home" />
@@ -126,7 +146,7 @@ function MainProjectsWithNavigate(props) {
                         </Collapse>
                     )}
                     <ListItemButton
-                        onClick={() => setSelectedContent('software')}
+                        onClick={() => handleSubmenuClick('software')}
                         selected={selectedContent === 'software'}
                         className="menu-item"
                         sx={{ mx: isDrawerMinimized ? 0 : 1, justifyContent: isDrawerMinimized ? 'center' : 'flex-start' }}
@@ -137,20 +157,30 @@ function MainProjectsWithNavigate(props) {
                         {!isDrawerMinimized && <ListItemText primary="Software" />}
                     </ListItemButton>
                 </List>
+                <Box sx={{ position: 'fixed', bottom: 16, left: isDrawerMinimized ? miniDrawerWidth / 2 - 24 : fullDrawerWidth - 40, zIndex: 1301 }}>
+                    <IconButton
+                        onClick={isMobile ? handleDrawerClose : toggleMinimize}
+                        sx={{ color: '#ffffff' }}
+                    >
+                        {isMobile || isDrawerMinimized ? <ArrowRight className="MuiSvgIcon-root" /> : <ArrowLeft className="MuiSvgIcon-root" />}
+                    </IconButton>
+                </Box>
             </Drawer>
 
-            <Box
-                sx={{
-                    width: '1px',
-                    backgroundColor: '#8e8c8c',
-                    height: '100%',
-                    position: 'fixed',
-                    left: isDrawerMinimized ? miniDrawerWidth : fullDrawerWidth,
-                    top: 0,
-                    zIndex: 1,
-                    alignSelf: 'stretch',
-                }}
-            />
+            {!isMobile && (
+                <Box
+                    sx={{
+                        width: '1px',
+                        backgroundColor: '#8e8c8c',
+                        height: '100%',
+                        position: 'fixed',
+                        left: isDrawerMinimized ? miniDrawerWidth : fullDrawerWidth,
+                        top: 0,
+                        zIndex: 1,
+                        alignSelf: 'stretch',
+                    }}
+                />
+            )}
 
             <Box
                 component="main"
@@ -161,6 +191,23 @@ function MainProjectsWithNavigate(props) {
                     color: '#ffffff',
                 }}
             >
+                {isMobile && (
+                    <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, backgroundColor: '#121212' }}>
+                        <Toolbar>
+                            <IconButton edge="start" color="inherit" onClick={handleDrawerOpen} sx={{ mr: 2 }}>
+                                <MenuIcon />
+                            </IconButton>
+                            <NavbarBrand tag={Link} to="/" className="custom-navbar-brand">
+                                <img
+                                    src="/circuitCodeCraft.ico"
+                                    alt="Circuit Code Craft"
+                                    style={{ width: 33, height: 28, position: 'relative', top: 0 }}
+                                />
+                            </NavbarBrand>
+                        </Toolbar>
+                    </AppBar>
+                )}
+                {isMobile && <Toolbar />}
                 {selectedContent === 'ogooueHvac' && <OgooueHvac />}
                 {selectedContent === 'counter' && <Counter />}
                 {selectedContent === 'fetchData' && <FetchData />}

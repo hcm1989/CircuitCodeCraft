@@ -56,7 +56,7 @@
 html {
     font-size: 14px;
 }
-@media (min-width: 768px) {
+@media (min-width: 576px) {
     html {
         font-size: 16px;
         .MuiDrawer paper[min-width="60px"] .MuiListItemText-root,
@@ -66,4 +66,23 @@ html {
             display: none;
         }
     }
+    .custom-navbar-brand-item img {
+        display: none;
+    }
+    .MuiSvgIcon-root.MuiSvgIcon-fontSizeMedium.css-1umw9bq-MuiSvgIcon-root{
+        display: none;
+    }
+
+}
+
+@media (max-width: 576px) {
+    .custom-navbar-brand img {
+        display: none;
+    }
+    .custom-navbar-brand-item img {
+        margin-left: 6px;
+        margin-top: 10px;
+
+    }
+    
 }
