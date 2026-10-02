@@ -23,34 +23,35 @@ export class NavMenu extends Component {
 
   render() {
     return (
-      <header>
-        <Navbar className="navbar-expand-sm navbar-toggleable-sm ng-white box-shadow mb-3" container light>
-          <NavbarBrand tag={Link} to="/" className="custom-navbar-brand">
-            <img
-                src="/circuitCodeCraft.ico"
-                alt="Circuit Code Craft"
-                style={{ width: 35, height: 30}}
-            />
-          </NavbarBrand>
-          <NavbarToggler onClick={this.toggleNavbar} className="mr-2" />
-          <Collapse className="d-sm-inline-flex flex-sm-row-reverse" isOpen={!this.state.collapsed} navbar>
-            <ul className="navbar-nav flex-grow">
-              <NavItem>
-                <NavLink tag={Link} className="text-light" to="/">Home</NavLink>
-              </NavItem>
-              <NavItem>
-                <NavLink tag={Link} className="text-light" to="/counter">Counter</NavLink>
-              </NavItem>
-              <NavItem>
-                <NavLink tag={Link} className="text-light" to="/fetch-data">Fetch data</NavLink>
-              </NavItem>
-              <NavItem>
-                <NavLink tag={Link} className="text-light" to="/main-projects">Projects</NavLink>
-              </NavItem>
-            </ul>
-          </Collapse>
-        </Navbar>
-      </header>
+        <header>
+          <Navbar className="navbar-expand-sm navbar-toggleable-sm ng-white box-shadow mb-3" container light>
+            <NavbarToggler onClick={this.toggleNavbar} className="mr-2" />
+            <NavbarBrand tag={Link} to="/" className="custom-navbar-brand">
+              <img
+                  src="/circuitCodeCraft.ico"
+                  alt="Circuit Code Craft"
+                  style={{ width: 35, height: 30}}
+              />
+            </NavbarBrand>
+            <Collapse className="d-sm-inline-flex flex-sm-row-reverse" isOpen={!this.state.collapsed} navbar>
+              <ul className="navbar-nav flex-grow">
+                <NavItem tag={Link} to="/" className="custom-navbar-brand-item">
+                  <img
+                      src="/circuitCodeCraft.ico"
+                      alt="Circuit Code Craft"
+                      style={{ width: 35, height: 30}}
+                  />
+                </NavItem>
+                <NavItem>
+                  <NavLink tag={Link} className="text-light" to="/main-projects">Projects</NavLink>
+                </NavItem>
+                <NavItem>
+                  <NavLink tag={Link} className="text-light" to="/counter">Counter</NavLink>
+                </NavItem>
+              </ul>
+            </Collapse>
+          </Navbar>
+        </header>
     );
   }
 }

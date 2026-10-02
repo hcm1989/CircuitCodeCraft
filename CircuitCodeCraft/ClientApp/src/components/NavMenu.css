@@ -1,0 +1,50 @@
+﻿a.navbar-brand {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+  text-decoration: none;
+}
+
+
+.custom-navbar-brand {
+  color: #ffffff !important;        /* White text */
+  text-decoration: none;
+
+}
+
+.custom-navbar-brand:hover {
+  color: #838080 !important;        /* Still white on hover */
+  transition: color 0.2s ease-in-out;
+}
+
+html {
+  font-size: 14px;
+}
+
+
+@media (min-width: 576px) {
+  html {
+    font-size: 16px;
+  }
+  .custom-navbar-brand-item img {
+    display: none;
+  }
+}
+
+.box-shadow {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+.navbar-toggler-icon {
+  filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%);
+}
+
+@media (max-width: 576px) {
+  .custom-navbar-brand img {
+    display: none;
+  }
+  .custom-navbar-brand-item img {
+    margin-left: 6px;
+  }
+  
+}
