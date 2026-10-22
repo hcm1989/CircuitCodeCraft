@@ -14,7 +14,6 @@ export { MainProjectsWithNavigate as MainProjects };
 
 const fullDrawerWidth = 240;
 const miniDrawerWidth = 60;
-const showEmptyDisciplines = true;
 
 const ICONS = {
   electrical: ElectricBolt,
@@ -32,9 +31,7 @@ function MainProjectsWithNavigate() {
   const location = useLocation();
   const [isDrawerMinimized, setIsDrawerMinimized] = useState(false);
   const [manualOpen, setManualOpen] = useState({});
-  const sections = catalog.sections().filter((section) =>
-    showEmptyDisciplines || section.projects.length > 0
-  );
+  const sections = catalog.sections().filter((section) => section.projects.length > 0);
 
   const toggleDrawer = () => {
     setIsDrawerMinimized(!isDrawerMinimized);

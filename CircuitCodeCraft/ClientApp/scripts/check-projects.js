@@ -8,6 +8,22 @@ function Page() {
   return null;
 }
 
+const PLACEHOLDER_ALT = 'Generic square placeholder with rounded corners';
+
+const REAL_ALT_TEXT = [
+  'Figure 1 - HVAC electrical panel.',
+  'Figure 2 - Block diagram of the prototype.',
+  'Hélder Mateus',
+  'Circuit Code Craft',
+];
+
+function placeholderAltFault(source, fileLabel) {
+  if (!source.includes(PLACEHOLDER_ALT)) {
+    return null;
+  }
+  return `${fileLabel} uses the placeholder alt "${PLACEHOLDER_ALT}". Replace it with the figure caption. Register the project in src/projects/catalog.js.`;
+}
+
 const PAST_MISTAKES = [
   {
     name: 'traffic-counter',
@@ -78,6 +94,28 @@ function finishedProjectFault() {
   }
 }
 
+function projectPageAltFaults() {
+  const root = path.join(__dirname, '../src/components/projects');
+  const files = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (entry.name.endsWith('.js')) {
+        files.push(full);
+      }
+    }
+  };
+  walk(root);
+  return files.flatMap((file) => {
+    const source = fs.readFileSync(file, 'utf8');
+    const label = path.relative(path.join(__dirname, '..'), file).split(path.sep).join('/');
+    const fault = placeholderAltFault(source, label);
+    return fault ? [fault] : [];
+  });
+}
+
 function liveCatalogFaults() {
   const catalogPath = path.join(__dirname, '../src/projects/catalog.js');
   const source = fs.readFileSync(catalogPath, 'utf8');
@@ -95,7 +133,7 @@ function liveCatalogFaults() {
 }
 
 function replayFaults() {
-  return PAST_MISTAKES.flatMap((mistake) => {
+  const recordFaults = PAST_MISTAKES.flatMap((mistake) => {
     const message = rejection(mistake.input);
     if (message === mistake.expect) {
       return [message];
@@ -105,15 +143,31 @@ function replayFaults() {
     }
     return [`${mistake.name} threw an unexpected message: ${message}`];
   });
+  const altFault = placeholderAltFault(
+    `<img alt="${PLACEHOLDER_ALT}" />`,
+    'src/components/projects/computer/Example.js',
+  );
+  const altExpected = `src/components/projects/computer/Example.js uses the placeholder alt "${PLACEHOLDER_ALT}". Replace it with the figure caption. Register the project in src/projects/catalog.js.`;
+  const altFaults = altFault === altExpected
+    ? [altFault]
+    : ['placeholder alt was not rejected. The check must reject stock placeholder alt text.'];
+  const realAltFlagged = REAL_ALT_TEXT.some((text) => placeholderAltFault(text, 'hvac') !== null);
+  const realAltFaults = realAltFlagged
+    ? ['HVAC caption or logo alt was flagged. Those strings are real copy.']
+    : [];
+  return [...recordFaults, ...altFaults, ...realAltFaults];
 }
 
 function main() {
   const replay = process.argv.includes('--replay');
   const faults = replay
     ? replayFaults()
-    : [finishedProjectFault(), ...liveCatalogFaults()].filter(Boolean);
+    : [finishedProjectFault(), ...liveCatalogFaults(), ...projectPageAltFaults()].filter(Boolean);
   if (replay) {
-    const accepted = faults.some((line) => line.endsWith('defineProject must reject it.'));
+    const accepted = faults.some((line) =>
+      line.endsWith('defineProject must reject it.')
+      || line.startsWith('placeholder alt was not rejected')
+      || line.startsWith('HVAC caption or logo alt was flagged'));
     for (const line of faults) {
       console.error(line);
     }

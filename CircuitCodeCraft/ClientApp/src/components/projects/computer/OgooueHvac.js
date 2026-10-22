@@ -35,7 +35,7 @@ export class OgooueHvac extends Component{
                     <img
                         src="/images/IMG-20220508-WA0016_resized_1.jpg"
                         className="figure-img img-fluid rounded"
-                        alt="Generic square placeholder with rounded corners"
+                        alt="Figure 1 - HVAC electrical panel."
                         style={{ width: 450, height: 600 }}
                     />
                     <figcaption className="figure-caption">Figure 1 - HVAC electrical panel.</figcaption>
@@ -53,7 +53,7 @@ export class OgooueHvac extends Component{
                     <img
                         src="/images/block_diagram.png"
                         className="figure-img img-fluid rounded"
-                        alt="Generic square placeholder with rounded corners"
+                        alt="Figure 2 - Block diagram of the prototype."
                         style={{ width: 700, height: 400 }}
                     />
                     <figcaption className="figure-caption">Figure 2 - Block diagram of the prototype.</figcaption>
