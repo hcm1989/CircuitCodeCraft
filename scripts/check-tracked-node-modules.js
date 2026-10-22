@@ -13,7 +13,7 @@ const count = listed.split('\n').filter(Boolean).length;
 
 if (count > 0) {
   console.error(
-    `node_modules is tracked (${count} files). Remove them from the index in a follow-up, or rewrite history. Do not add files under node_modules. This check does not delete them.`,
+    `node_modules is tracked (${count} files). Remove them from the index with git rm --cached. .gitignore already lists node_modules. Do not rewrite history.`,
   );
   process.exit(1);
 }
