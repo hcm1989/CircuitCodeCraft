@@ -1,92 +1,89 @@
-import React, {Component} from "react";
-import {Box, Container, Typography, Link, Button} from '@mui/material';
+﻿import React, { Component } from "react";
+import { Box, Container, Link, Typography } from '@mui/material';
 
-export class OgooueHvac extends Component{
-    static displayName = OgooueHvac.name;
+const heroTitle = "Ogooué HVAC: smart HVAC panel prototype with touch-screen control";
 
-    render() {
-        return (
-            <Container
-                maxWidth="lg"
-                sx={{
-                    py: 6,
-                    backgroundColor: '#121212',
-                    color: '#ffffff',
-                    minHeight: '100vh',
-                }}>
-                <Box sx={{ textAlign: 'center', mb: 4 }}>
-                    <Typography variant="h4" component="h2" gutterBottom
-                                sx={{ fontWeight: 'bold', color: '#40c4ff' }}>
-                        Energy Management System For an HVAC
-                    </Typography>
-                    <Typography variant="subtitle1" sx={{ color: '#b0bec5', mb: 2 }}>
-                        Master's Thesis Project — Smart Remote Control & Energy Optimization
-                    </Typography>
-                </Box>
+const figures = [
+  {
+    src: "/images/p023-prototype-enclosure-touchscreen-crop.png",
+    alt: "Grey electrical enclosure with a touch screen in the door showing the Ogooué energy-management dashboard for the HVAC fans.",
+    title: heroTitle,
+  },
+  {
+    src: "/images/p056-system-architecture-crop.png",
+    alt: "Block diagram of the Ogooué HVAC system: power and control panel, ESP32-S2 remote module and Raspberry Pi central unit linked by Wi-Fi and RS485.",
+  },
+  {
+    src: "/images/p063-panel-interior-labelled-crop.png",
+    alt: "Inside the Ogooué HVAC prototype panel, with protection devices, contactors and the drive labelled.",
+  },
+  {
+    src: "/images/p086-central-unit-software-architecture-crop.png",
+    alt: "Software architecture of the central unit: Django, Channels, Celery, Redis, SQLite and the MQTT broker connected to the ESP32 module.",
+  },
+  {
+    src: "/images/p126-remote-module-wiring-schematic-crop.png",
+    alt: "Wiring schematic of the ESP32-S2 remote module with optocoupler inputs and relay outputs.",
+  },
+  {
+    src: "/images/mgert-logo.png",
+    alt: "Mgert Engenharia logo",
+  },
+];
 
-                <Typography variant="body1" align="justify" sx={{ textIndent: '2em', lineHeight: 2, mb: 3 }}>
-                    The purpose of this project is to use Industry 4.0 technologies to optimize energy
-                    consumption in HVAC (Heating, Ventilation and Air Conditioning) systems. The goal is to improve the
-                    construction process of building HVAC panels, making them more energy-efficient
-                    and easier to maintain or repair remotely.
-                </Typography>
+function Figure({ src, alt, title }) {
+  return (
+    <figure className="figure" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: '2rem' }}>
+      <img
+        src={src}
+        alt={alt}
+        style={{ maxWidth: src.endsWith('mgert-logo.png') ? 280 : '100%', height: 'auto' }}
+      />
+      <figcaption className="figure-caption">{title || alt}</figcaption>
+    </figure>
+  );
+}
 
-                <figure className="figure" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: '2rem' }}>
-                    <img
-                        src="/images/IMG-20220508-WA0016_resized_1.jpg"
-                        className="figure-img img-fluid rounded"
-                        alt="HVAC electrical panel"
-                        style={{ width: 450, height: 600 }}
-                    />
-                    <figcaption className="figure-caption">Figure 1 - HVAC electrical panel prototype.</figcaption>
-                </figure>
+export class OgooueHvac extends Component {
+  static displayName = OgooueHvac.name;
 
-                <Typography variant="body1" align="justify" sx={{ textIndent: '2em', lineHeight: 2, mb: 3 }}>
-                    A prototype HVAC panel energy management system was developed. The system comprises one or more Remote Modules
-                    based on the ESP32-S2 microcontroller, and a Central Unit consisting of a Raspberry Pi equipped with a touchscreen.
-                    The Central Unit communicates with the Remote Modules via Wi-Fi using the MQTT protocol. The energy meter
-                    transmits data to the Central Unit through RS485 / Modbus RTU.
-                </Typography>
-
-                <figure className="figure" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: '2rem' }}>
-                    <img
-                        src="/images/block_diagram.png"
-                        className="figure-img img-fluid rounded"
-                        alt="Block diagram of the prototype"
-                        style={{ width: 700, height: 400 }}
-                    />
-                    <figcaption className="figure-caption">Figure 2 - Block diagram of the prototype.</figcaption>
-                </figure>
-
-                <Box sx={{ textAlign: 'center', my: 4 }}>
-                    <Typography variant="h6" sx={{ mb: 2, color: '#40c4ff' }}>
-                        Full Project Documentation & Repository
-                    </Typography>
-                    <Typography variant="body1" sx={{ mb: 2 }}>
-                        Detailed architecture, technologies used (ESP32-S2, Raspberry Pi, Django, MQTT, RS485),
-                        advantages over traditional solutions, and project status are available in the public GitHub repository.
-                    </Typography>
-                    <Button
-                        variant="contained"
-                        color="primary"
-                        href="https://github.com/hcm1989/Smart-HVAC-Energy-Management"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        sx={{ mt: 1 }}
-                    >
-                        View GitHub Repository
-                    </Button>
-                    <Typography variant="caption" display="block" sx={{ mt: 1, color: '#90a4ae' }}>
-                        <Link href="https://github.com/hcm1989/Smart-HVAC-Energy-Management" target="_blank" rel="noopener noreferrer" color="inherit">
-                            https://github.com/hcm1989/Smart-HVAC-Energy-Management
-                        </Link>
-                    </Typography>
-                </Box>
-
-                <Typography variant="body2" align="center" sx={{ mt: 4, color: '#78909c' }}>
-                    Companies and partners interested in this technology or similar solutions are welcome to contact me.
-                </Typography>
-            </Container>
-        );
-    }
+  render() {
+    const hero = figures[0];
+    const rest = figures.slice(1);
+    return (
+      <Container
+        maxWidth="lg"
+        sx={{
+          py: 6,
+          backgroundColor: '#121212',
+          color: '#ffffff',
+          minHeight: '100vh',
+        }}
+      >
+        <Box sx={{ textAlign: 'center', mb: 4 }}>
+          <Typography variant="h4" component="h2" gutterBottom sx={{ fontWeight: 'bold', color: '#40c4ff' }}>
+            Ogooué HVAC
+          </Typography>
+          {this.props.source ? (
+            <Link href={this.props.source} target="_blank" rel="noopener noreferrer" sx={{ color: '#40c4ff' }}>
+              Source code on GitHub
+            </Link>
+          ) : null}
+        </Box>
+        <Typography variant="body1" align="justify" sx={{ textIndent: '2em', lineHeight: 2 }}>
+          For my master's dissertation in Electrical and Computer Engineering at ESTSetúbal (IPS) in 2022, I designed and built a smart HVAC electrical panel prototype for remote energy management. An ESP32-S2 remote module reads the panel's sensors and drives the contactors. A Raspberry Pi central unit with a touch screen reads a three-phase energy meter over RS485 Modbus and talks to the module over Wi-Fi with MQTT. I wrote a Django web application for monitoring, schedules, temperature control and automatic load shedding.
+        </Typography>
+        <Figure src={hero.src} alt={hero.alt} title={hero.title} />
+        <Typography variant="body1" align="justify" sx={{ textIndent: '2em', lineHeight: 2, mb: 2 }}>
+          Traditional HVAC panels are controlled locally with selector switches, LED boards and time relays, so even a small change needs a visit to the panel. For my master's dissertation at ESTSetúbal (IPS), I designed and built a prototype that makes the panel remote and energy-aware, with support from Mgert Engenharia, the company where I work. I drew the electrical schematics and built a 400 V panel with protection, contactors, a two-speed drive for a smoke-extraction fan, and safety inputs for the fire alarm, CO sensor and emergency button. I added an ESP32-S2 remote module with isolated inputs and relay outputs, and a Raspberry Pi 4 central unit that reads a Socomec energy meter over Modbus RTU.
+        </Typography>
+        <Typography variant="body1" align="justify" sx={{ textIndent: '2em', lineHeight: 2 }}>
+          The Raspberry Pi runs a Django application with Channels, Celery, Redis, RabbitMQ (MQTT) and SQLite. It shows live fan status and energy data, keeps 24 hours of history, and handles schedules, temperature setpoints with door and window interlocks, and fire-alarm priority. It also sheds load by priority when power goes over a set limit. In testing, with a 1.2 kW limit, the system switched off the lower-priority fan when the load reached 1.82 kW and restarted it when the load dropped. The system was built and tested as a prototype.
+        </Typography>
+        {rest.map((figure) => (
+          <Figure key={figure.src} src={figure.src} alt={figure.alt} title={figure.title} />
+        ))}
+      </Container>
+    );
+  }
 }

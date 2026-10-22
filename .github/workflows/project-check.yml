@@ -1,0 +1,24 @@
+name: Project catalog
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check the project catalog
+        run: |
+          if ! node CircuitCodeCraft/ClientApp/scripts/check-projects.js; then
+            echo "Project check failed. Fix CircuitCodeCraft/ClientApp/src/projects/catalog.js"
+            exit 1
+          fi

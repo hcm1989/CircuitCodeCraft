@@ -1,172 +1,154 @@
 ﻿import React, { useState } from 'react';
 import { Box, Drawer, List, ListItemButton, ListItemIcon, ListItemText, Typography, Collapse, IconButton } from '@mui/material';
-import Divider from '@mui/material/Divider';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
-import ArrowLeft from '@mui/icons-material/ArrowLeft'; // Added for left arrow
-import ArrowRight from '@mui/icons-material/ArrowRight'; // Added for right arrow
+import ArrowLeft from '@mui/icons-material/ArrowLeft';
+import ArrowRight from '@mui/icons-material/ArrowRight';
 import { ElectricBolt, Computer, Code } from '@mui/icons-material';
-import {OgooueHvac} from "./projects/computer/OgooueHvac";
-import { Counter } from './Counter';
-import { FetchData } from './FetchData';
-import { Link } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import { NavbarBrand } from 'reactstrap';
+import { catalog } from '../projects/catalog';
 import './MainProjects.css';
-
 
 export { MainProjectsWithNavigate as MainProjects };
 
 const fullDrawerWidth = 240;
 const miniDrawerWidth = 60;
 
-function MainProjectsWithNavigate(props) {
-    const [openReports, setOpenReports] = useState(false);
-    const [selectedContent, setSelectedContent] = useState('counter');
-    const [isDrawerMinimized, setIsDrawerMinimized] = useState(false);
+const ICONS = {
+  electrical: ElectricBolt,
+  computer: Computer,
+  software: Code,
+};
 
-    const handleReportsClick = () => {
-        setOpenReports(!openReports);
-    };
+const ICON_COLOR = {
+  electrical: '#ffca28',
+  computer: '#29b6f6',
+  software: '#66bb6a',
+};
 
-    const toggleDrawer = () => {
-        setIsDrawerMinimized(!isDrawerMinimized);
-        if (isDrawerMinimized) {
-            setSelectedContent('counter'); // Reset to default content when expanding
-        }
-    };
+function MainProjectsWithNavigate() {
+  const location = useLocation();
+  const [isDrawerMinimized, setIsDrawerMinimized] = useState(false);
+  const [manualOpen, setManualOpen] = useState({});
+  const sections = catalog.sections().filter((section) => section.projects.length > 0);
 
-    return (
-        <Box sx={{ display: 'flex', height: '100vh', backgroundColor: '#121212', color: '#ffffff' }}>
-            <Drawer
-                variant="permanent"
-                sx={{
-                    width: isDrawerMinimized ? miniDrawerWidth : fullDrawerWidth,
-                    flexShrink: 0,
-                    '& .MuiDrawer-paper': {
-                        width: isDrawerMinimized ? miniDrawerWidth : fullDrawerWidth,
-                        boxSizing: 'border-box',
-                        backgroundColor: '#121212',
-                        color: '#ffffff',
-                        transition: 'width 0.3s ease',
-                    },
-                }}
-            >
-                <Box sx={{ p: 1, display: 'flex', alignItems: 'center', justifyContent: isDrawerMinimized ? 'center' : 'space-between' }}>
-                    <NavbarBrand tag={Link} to="/" className="custom-navbar-brand">
-                        <img
-                            src="/circuitCodeCraft.ico"
-                            alt="Circuit Code Craft"
-                            style={{ width: 33, height: 28, top: 8, position: 'relative'}}
-                        />
-                    </NavbarBrand>
+  const toggleDrawer = () => {
+    setIsDrawerMinimized(!isDrawerMinimized);
+  };
 
-                    <Box sx={{ position: 'fixed', bottom: 16, left: isDrawerMinimized ? miniDrawerWidth / 2 - 24 : fullDrawerWidth - 40, zIndex: 1301 }}>
-                        <IconButton onClick={toggleDrawer} sx={{ color: '#ffffff' }}>
-                            {isDrawerMinimized ? <ArrowRight className="MuiSvgIcon-root" /> : <ArrowLeft className="MuiSvgIcon-root" />}
-                        </IconButton>
-                    </Box>
-                </Box>
-                <List>
-                    {!isDrawerMinimized && (
-                        <Typography sx={{ px: 2, pt: 2, fontSize: 12, color: '#90caf9' }}>
-                            Projects
-                        </Typography>
-                    )}
-                    <ListItemButton
-                        selected={selectedContent === 'electrical'}
-                        onClick={() => setSelectedContent('electrical')}
-                        className="menu-item"
-                        sx={{ mx: isDrawerMinimized ? 0 : 1, justifyContent: isDrawerMinimized ? 'center' : 'flex-start' }}
-                    >
-                        <ListItemIcon sx={{ minWidth: isDrawerMinimized ? 'auto' : '30px', display: 'flex', justifyContent: 'center' }}>
-                            <ElectricBolt className="MuiSvgIcon-root" sx={{ color: '#ffca28' }} />
-                        </ListItemIcon>
-                        {!isDrawerMinimized && <ListItemText primary="Electrical" />}
-                    </ListItemButton>
-                    <ListItemButton
-                        onClick={handleReportsClick}
-                        className="menu-item"
-                        sx={{ mx: isDrawerMinimized ? 0 : 1, justifyContent: isDrawerMinimized ? 'center' : 'flex-start' }}
-                    >
-                        <ListItemIcon sx={{ minWidth: isDrawerMinimized ? 'auto' : '30px', display: 'flex', justifyContent: 'center' }}>
-                            <Computer className="MuiSvgIcon-root" sx={{ color: '#29b6f6' }} />
-                        </ListItemIcon>
-                        {!isDrawerMinimized && <ListItemText primary="Computer" />}
-                        {!isDrawerMinimized && (openReports ? <ExpandLess sx={{ color: '#ffffff' }} /> : <ExpandMore sx={{ color: '#ffffff' }} />)}
-                    </ListItemButton>
-                    {!isDrawerMinimized && (
-                        <Collapse in={openReports} timeout="auto" unmountOnExit>
-                            <List component="div" disablePadding>
-                                <Divider sx={{ mx: 2, my: 0.5, backgroundColor: '#ffffff', width: '2px', height: '100%', position: 'absolute', left: '20px' }} />
-                                <ListItemButton
-                                    className="submenu-item"
-                                    sx={{ pl: 1, mx: 6 }}
-                                    onClick={() => setSelectedContent('ogooueHvac')}
-                                    selected={selectedContent === 'ogooueHvac'}
-                                >
-                                    <ListItemText primary="Ogooué HVAC" />
-                                </ListItemButton>
-                                <ListItemButton
-                                    className="submenu-item"
-                                    sx={{ pl: 1, mx: 6 }}
-                                    onClick={() => setSelectedContent('counter')}
-                                    selected={selectedContent === 'counter'}
-                                >
-                                    <ListItemText primary="Traffic" />
-                                </ListItemButton>
-                                <ListItemButton
-                                    className="submenu-item"
-                                    sx={{ pl: 1, mx: 6 }}
-                                    onClick={() => setSelectedContent('fetchData')}
-                                    selected={selectedContent === 'fetchData'}
-                                >
-                                    <ListItemText primary="Smart Home" />
-                                </ListItemButton>
-                            </List>
-                        </Collapse>
-                    )}
-                    <ListItemButton
-                        onClick={() => setSelectedContent('software')}
-                        selected={selectedContent === 'software'}
-                        className="menu-item"
-                        sx={{ mx: isDrawerMinimized ? 0 : 1, justifyContent: isDrawerMinimized ? 'center' : 'flex-start' }}
-                    >
-                        <ListItemIcon sx={{ minWidth: isDrawerMinimized ? 'auto' : '30px', display: 'flex', justifyContent: 'center' }}>
-                            <Code className="MuiSvgIcon-root" sx={{ color: '#66bb6a' }} />
-                        </ListItemIcon>
-                        {!isDrawerMinimized && <ListItemText primary="Software" />}
-                    </ListItemButton>
-                </List>
-            </Drawer>
+  const sectionIsOpen = (section) => {
+    if (Object.prototype.hasOwnProperty.call(manualOpen, section.id)) {
+      return manualOpen[section.id];
+    }
+    return section.projects.some((project) => project.href === location.pathname);
+  };
 
-            <Box
-                sx={{
-                    width: '1px',
-                    backgroundColor: '#8e8c8c',
-                    height: '100%',
-                    position: 'fixed',
-                    left: isDrawerMinimized ? miniDrawerWidth : fullDrawerWidth,
-                    top: 0,
-                    zIndex: 1,
-                    alignSelf: 'stretch',
-                }}
+  const toggleSection = (section) => {
+    setManualOpen((current) => ({
+      ...current,
+      [section.id]: !sectionIsOpen(section),
+    }));
+  };
+
+  return (
+    <Box sx={{ display: 'flex', height: '100vh', backgroundColor: '#121212', color: '#ffffff' }}>
+      <Drawer
+        variant="permanent"
+        sx={{
+          width: isDrawerMinimized ? miniDrawerWidth : fullDrawerWidth,
+          flexShrink: 0,
+          '& .MuiDrawer-paper': {
+            width: isDrawerMinimized ? miniDrawerWidth : fullDrawerWidth,
+            boxSizing: 'border-box',
+            backgroundColor: '#121212',
+            color: '#ffffff',
+            transition: 'width 0.3s ease',
+          },
+        }}
+      >
+        <Box sx={{ p: 1, display: 'flex', alignItems: 'center', justifyContent: isDrawerMinimized ? 'center' : 'space-between' }}>
+          <NavbarBrand tag={Link} to="/" className="custom-navbar-brand">
+            <img
+              src="/circuitCodeCraft.ico"
+              alt="Circuit Code Craft"
+              style={{ width: 33, height: 28, top: 8, position: 'relative' }}
             />
-
-            <Box
-                component="main"
-                sx={{
-                    flexGrow: 1,
-                    p: 3,
-                    backgroundColor: '#121212',
-                    color: '#ffffff',
-                }}
-            >
-                {selectedContent === 'ogooueHvac' && <OgooueHvac />}
-                {selectedContent === 'counter' && <Counter />}
-                {selectedContent === 'fetchData' && <FetchData />}
-                {selectedContent === 'electrical' && <Typography>Electrical Content</Typography>}
-                {selectedContent === 'software' && <Typography>Software Content</Typography>}
-            </Box>
+          </NavbarBrand>
+          <Box sx={{ position: 'fixed', bottom: 16, left: isDrawerMinimized ? miniDrawerWidth / 2 - 24 : fullDrawerWidth - 40, zIndex: 1301 }}>
+            <IconButton onClick={toggleDrawer} sx={{ color: '#ffffff' }}>
+              {isDrawerMinimized ? <ArrowRight className="MuiSvgIcon-root" /> : <ArrowLeft className="MuiSvgIcon-root" />}
+            </IconButton>
+          </Box>
         </Box>
-    );
+        <List>
+          {!isDrawerMinimized && (
+            <Typography sx={{ px: 2, pt: 2, fontSize: 12, color: '#90caf9' }}>
+              Projects
+            </Typography>
+          )}
+          {sections.map((section) => {
+            const Icon = ICONS[section.id];
+            const open = sectionIsOpen(section);
+            return (
+              <React.Fragment key={section.id}>
+                <ListItemButton
+                  onClick={() => toggleSection(section)}
+                  className="menu-item"
+                  sx={{ mx: isDrawerMinimized ? 0 : 1, justifyContent: isDrawerMinimized ? 'center' : 'flex-start' }}
+                >
+                  <ListItemIcon sx={{ minWidth: isDrawerMinimized ? 'auto' : '30px', display: 'flex', justifyContent: 'center' }}>
+                    {Icon ? <Icon className="MuiSvgIcon-root" sx={{ color: ICON_COLOR[section.id] }} /> : null}
+                  </ListItemIcon>
+                  {!isDrawerMinimized && <ListItemText primary={section.title} />}
+                  {!isDrawerMinimized && section.projects.length > 0 && (open ? <ExpandLess sx={{ color: '#ffffff' }} /> : <ExpandMore sx={{ color: '#ffffff' }} />)}
+                </ListItemButton>
+                {!isDrawerMinimized && section.projects.length > 0 && (
+                  <Collapse in={open} timeout="auto" unmountOnExit>
+                    <List component="div" disablePadding>
+                      {section.projects.map((project) => (
+                        <ListItemButton
+                          key={project.slug}
+                          className="submenu-item"
+                          sx={{ pl: 1, mx: 6 }}
+                          component={Link}
+                          to={project.href}
+                          selected={location.pathname === project.href}
+                        >
+                          <ListItemText primary={project.title} />
+                        </ListItemButton>
+                      ))}
+                    </List>
+                  </Collapse>
+                )}
+              </React.Fragment>
+            );
+          })}
+        </List>
+      </Drawer>
+      <Box
+        sx={{
+          width: '1px',
+          backgroundColor: '#8e8c8c',
+          height: '100%',
+          position: 'fixed',
+          left: isDrawerMinimized ? miniDrawerWidth : fullDrawerWidth,
+          top: 0,
+          zIndex: 1,
+          alignSelf: 'stretch',
+        }}
+      />
+      <Box
+        component="main"
+        sx={{
+          flexGrow: 1,
+          p: 3,
+          backgroundColor: '#121212',
+          color: '#ffffff',
+        }}
+      >
+        <Outlet />
+      </Box>
+    </Box>
+  );
 }

@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import { Collapse, Navbar, NavbarBrand, NavbarToggler, NavItem, NavLink } from 'reactstrap';
 import { Link } from 'react-router-dom';
+import { PROJECTS_PATH } from '../projects/defineProject';
 import './NavMenu.css';
 
 export class NavMenu extends Component {
@@ -43,10 +44,7 @@ export class NavMenu extends Component {
                   />
                 </NavItem>
                 <NavItem>
-                  <NavLink tag={Link} className="text-light" to="/main-projects">Projects</NavLink>
-                </NavItem>
-                <NavItem>
-                  <NavLink tag={Link} className="text-light" to="/counter">Counter</NavLink>
+                  <NavLink tag={Link} className="text-light" to={PROJECTS_PATH}>Projects</NavLink>
                 </NavItem>
               </ul>
             </Collapse>
