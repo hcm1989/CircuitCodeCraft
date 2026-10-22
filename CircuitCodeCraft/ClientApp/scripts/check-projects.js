@@ -15,6 +15,13 @@ const REAL_ALT_TEXT = [
   'Figure 2 - Block diagram of the prototype.',
   'Hélder Mateus',
   'Circuit Code Craft',
+  'Grey electrical enclosure with a touch screen in the door showing the Ogooué energy-management dashboard for the HVAC fans.',
+  'Block diagram of the Ogooué HVAC system: power and control panel, ESP32-S2 remote module and Raspberry Pi central unit linked by Wi-Fi and RS485.',
+  'Inside the Ogooué HVAC prototype panel, with protection devices, contactors and the drive labelled.',
+  'Software architecture of the central unit: Django, Channels, Celery, Redis, SQLite and the MQTT broker connected to the ESP32 module.',
+  'Wiring schematic of the ESP32-S2 remote module with optocoupler inputs and relay outputs.',
+  'Mgert Engenharia logo',
+  'Ogooué HVAC: smart HVAC panel prototype with touch-screen control',
 ];
 
 function placeholderAltFault(source, fileLabel) {
