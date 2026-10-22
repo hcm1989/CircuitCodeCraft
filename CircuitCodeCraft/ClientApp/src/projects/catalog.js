@@ -8,6 +8,7 @@ const FINISHED = Object.freeze([
     slug: 'ogooue-hvac',
     title: 'Ogooué HVAC',
     discipline: 'computer',
+    source: 'https://github.com/hcm1989/Smart-HVAC-Energy-Management',
     Page: OgooueHvac,
   }),
 ]);
@@ -41,7 +42,7 @@ function projectRoutes() {
     key: project.slug,
     index: false,
     path: project.slug,
-    element: <project.Page />,
+    element: <project.Page source={project.source} />,
   }));
   return [index, ...children];
 }

@@ -1,5 +1,5 @@
 ﻿import React, { Component } from "react";
-import { Box, Container, Typography } from '@mui/material';
+import { Box, Container, Link, Typography } from '@mui/material';
 
 const heroTitle = "Ogooué HVAC: smart HVAC panel prototype with touch-screen control";
 
@@ -64,6 +64,11 @@ export class OgooueHvac extends Component {
           <Typography variant="h4" component="h2" gutterBottom sx={{ fontWeight: 'bold', color: '#40c4ff' }}>
             Ogooué HVAC
           </Typography>
+          {this.props.source ? (
+            <Link href={this.props.source} target="_blank" rel="noopener noreferrer" sx={{ color: '#40c4ff' }}>
+              Source code on GitHub
+            </Link>
+          ) : null}
         </Box>
         <Typography variant="body1" align="justify" sx={{ textIndent: '2em', lineHeight: 2 }}>
           For my master's dissertation in Electrical and Computer Engineering at ESTSetúbal (IPS) in 2022, I designed and built a smart HVAC electrical panel prototype for remote energy management. An ESP32-S2 remote module reads the panel's sensors and drives the contactors. A Raspberry Pi central unit with a touch screen reads a three-phase energy meter over RS485 Modbus and talks to the module over Wi-Fi with MQTT. I wrote a Django web application for monitoring, schedules, temperature control and automatic load shedding.

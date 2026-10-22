@@ -21,7 +21,7 @@ const TEMPLATE_PAGES = Object.freeze([
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-const ALLOWED_KEYS = new Set(['slug', 'title', 'discipline', 'Page']);
+const ALLOWED_KEYS = new Set(['slug', 'title', 'discipline', 'source', 'Page']);
 
 function distance(left, right) {
   const rows = Array.from({ length: left.length + 1 }, (_, index) => [index]);
@@ -60,7 +60,7 @@ function defineProject(input) {
     }
   }
 
-  const { slug, title, discipline, Page } = input;
+  const { slug, title, discipline, source, Page } = input;
   if (typeof slug !== 'string' || !SLUG.test(slug)) {
     throw new Error(
       `Project slug "${slug}" must be lowercase letters, numbers, and single hyphens.`,
@@ -86,6 +86,10 @@ function defineProject(input) {
     );
   }
 
+  if (source !== undefined && (typeof source !== 'string' || !source.startsWith('https://'))) {
+    throw new Error(`Project "${slug}" source must be an https URL.`);
+  }
+
   if (typeof Page !== 'function') {
     throw new Error(
       `Project "${slug}" Page must be a component function or class. Pass the component itself.`,
@@ -99,7 +103,7 @@ function defineProject(input) {
     );
   }
 
-  return Object.freeze({ slug, title, discipline, Page });
+  return Object.freeze({ slug, title, discipline, source, Page });
 }
 
 module.exports = {
