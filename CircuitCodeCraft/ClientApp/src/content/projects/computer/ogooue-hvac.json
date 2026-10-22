@@ -1,0 +1,52 @@
+{
+  "slug": "ogooue-hvac",
+  "title": "Ogooué HVAC",
+  "section": "computer",
+  "path": "/OgooueHvac",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "title",
+      "text": "Energy Management System For an HVAC"
+    },
+    {
+      "type": "subtitle",
+      "text": "Master's Thesis Project — Smart Remote Control & Energy Optimization"
+    },
+    {
+      "type": "paragraph",
+      "text": "The purpose of this project is to use Industry 4.0 technologies to optimize energy consumption in HVAC (Heating, Ventilation and Air Conditioning) systems. The goal is to improve the construction process of building HVAC panels, making them more energy-efficient and easier to maintain or repair remotely."
+    },
+    {
+      "type": "figure",
+      "src": "/images/IMG-20220508-WA0016_resized_1.jpg",
+      "alt": "HVAC electrical panel",
+      "caption": "Figure 1 - HVAC electrical panel prototype.",
+      "width": 450,
+      "height": 600
+    },
+    {
+      "type": "paragraph",
+      "text": "A prototype HVAC panel energy management system was developed. The system comprises one or more Remote Modules based on the ESP32-S2 microcontroller, and a Central Unit consisting of a Raspberry Pi equipped with a touchscreen. The Central Unit communicates with the Remote Modules via Wi-Fi using the MQTT protocol. The energy meter transmits data to the Central Unit through RS485 / Modbus RTU."
+    },
+    {
+      "type": "figure",
+      "src": "/images/block_diagram.png",
+      "alt": "Block diagram of the prototype",
+      "caption": "Figure 2 - Block diagram of the prototype.",
+      "width": 700,
+      "height": 400
+    },
+    {
+      "type": "repository",
+      "heading": "Full Project Documentation & Repository",
+      "text": "Detailed architecture, technologies used (ESP32-S2, Raspberry Pi, Django, MQTT, RS485), advantages over traditional solutions, and project status are available in the public GitHub repository.",
+      "href": "https://github.com/hcm1989/Smart-HVAC-Energy-Management",
+      "label": "View GitHub Repository"
+    },
+    {
+      "type": "note",
+      "text": "Companies and partners interested in this technology or similar solutions are welcome to contact me."
+    }
+  ]
+}

@@ -35,12 +35,14 @@ export class NavMenu extends Component {
             </NavbarBrand>
             <Collapse className="d-sm-inline-flex flex-sm-row-reverse" isOpen={!this.state.collapsed} navbar>
               <ul className="navbar-nav flex-grow">
-                <NavItem tag={Link} to="/" className="custom-navbar-brand-item">
-                  <img
-                      src="/circuitCodeCraft.ico"
-                      alt="Circuit Code Craft"
-                      style={{ width: 35, height: 30}}
-                  />
+                <NavItem>
+                  <NavLink tag={Link} to="/" className="custom-navbar-brand-item">
+                    <img
+                        src="/circuitCodeCraft.ico"
+                        alt="Circuit Code Craft"
+                        style={{ width: 35, height: 30}}
+                    />
+                  </NavLink>
                 </NavItem>
                 <NavItem>
                   <NavLink tag={Link} className="text-light" to="/main-projects">Projects</NavLink>

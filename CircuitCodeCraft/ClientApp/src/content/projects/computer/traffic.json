@@ -1,0 +1,9 @@
+{
+  "slug": "traffic",
+  "title": "Traffic",
+  "section": "computer",
+  "path": "/main-projects/traffic",
+  "order": 2,
+  "defaultPanel": true,
+  "render": "counter-sample"
+}

@@ -28,26 +28,27 @@ export class Home extends Component {
                         }}
                     >
                         Welcome to Hélder Mateus's Fusion of Engineering and Technology!
-                        <Box sx={{ display: 'flex', justifyContent: 'center', my: 2 }}>
-                            <Avatar
-                                alt="Hélder Mateus"
-                                src="/images/IMG_20250718_100917_resized_1.jpg"
-                                sx={{
-                                    width: 200,
-                                    height: 200,
-                                    transition: 'transform 0.3s ease-in-out', // Smooth transition for zoom
-                                    '&:hover': {
-                                        transform: 'scale(1.2)', // Zoom effect on hover (1.2x)
-                                    }
-                                }}
-                            />
-                        </Box>
                     </Typography>
+                    <Box sx={{ display: 'flex', justifyContent: 'center', my: 2 }}>
+                        <Avatar
+                            alt="Hélder Mateus"
+                            src="/images/IMG_20250718_100917_resized_1.jpg"
+                            sx={{
+                                width: 200,
+                                height: 200,
+                                transition: 'transform 0.3s ease-in-out',
+                                '&:hover': {
+                                    transform: 'scale(1.2)',
+                                }
+                            }}
+                        />
+                    </Box>
                     <Typography
                         variant="h6"
+                        component="p"
                         color="text.secondary"
                         sx={{
-                            color: '#b0bec5', // Light gray for secondary text
+                            color: '#b0bec5',
                             maxWidth: 600,
                             mx: 'auto'
                         }}
@@ -60,6 +61,7 @@ export class Home extends Component {
                 <Box sx={{ mb: 6 }}>
                     <Typography
                         variant="h5"
+                        component="h2"
                         gutterBottom
                         sx={{ fontWeight: 'medium', color: '#ffffff' }}
                     >
@@ -72,7 +74,7 @@ export class Home extends Component {
                                 <ElectricBolt sx={{ color: '#ffca28' }} />
                             </ListItemIcon>
                             <ListItemText
-                                primary={<Typography variant="subtitle1" sx={{ fontWeight: 'bold', color: '#ffffff' }}>Electrical Engineering</Typography>}
+                                primary={<Typography variant="subtitle1" component="p" sx={{ fontWeight: 'bold', color: '#ffffff' }}>Electrical Engineering</Typography>}
                                 secondary={
                                     <Typography sx={{ color: '#b0bec5' }}>
                                         From designing circuits to optimizing power systems, I tackle challenges to ensure efficiency and reliability in every project.
@@ -84,7 +86,7 @@ export class Home extends Component {
                                 <Computer sx={{ color: '#29b6f6' }} />
                             </ListItemIcon>
                             <ListItemText
-                                primary={<Typography variant="subtitle1" sx={{ fontWeight: 'bold', color: '#ffffff' }}>Computer Engineering</Typography>}
+                                primary={<Typography variant="subtitle1" component="p" sx={{ fontWeight: 'bold', color: '#ffffff' }}>Computer Engineering</Typography>}
                                 secondary={
                                     <Typography sx={{ color: '#b0bec5' }}>
                                         I focus on hardware design, embedded systems, and seamless hardware-software integration.
@@ -96,7 +98,7 @@ export class Home extends Component {
                                 <Code sx={{ color: '#66bb6a' }} />
                             </ListItemIcon>
                             <ListItemText
-                                primary={<Typography variant="subtitle1" sx={{ fontWeight: 'bold', color: '#ffffff' }}>Software Development</Typography>}
+                                primary={<Typography variant="subtitle1" component="p" sx={{ fontWeight: 'bold', color: '#ffffff' }}>Software Development</Typography>}
                                 secondary={
                                     <Typography sx={{ color: '#b0bec5' }}>
                                         I build intuitive, high-performance software that supports the hardware I design.
@@ -109,6 +111,7 @@ export class Home extends Component {
                 <Box sx={{ mb: 6 }}>
                     <Typography
                         variant="h5"
+                        component="h2"
                         gutterBottom
                         sx={{ fontWeight: 'medium', color: '#ffffff' }}
                     >
@@ -121,7 +124,7 @@ export class Home extends Component {
                                 <IntegrationInstructions sx={{ color: '#ec407a' }} />
                             </ListItemIcon>
                             <ListItemText
-                                primary={<Typography variant="subtitle1" sx={{ fontWeight: 'bold', color: '#ffffff'}}>Integrated Systems</Typography>}
+                                primary={<Typography variant="subtitle1" component="p" sx={{ fontWeight: 'bold', color: '#ffffff'}}>Integrated Systems</Typography>}
                                 secondary={
                                     <Typography sx={{ color: '#b0bec5' }}>
                                         Projects where hardware and software collaborate to solve real-world problems.
@@ -133,7 +136,7 @@ export class Home extends Component {
                                 <AutoFixHigh sx={{ color: '#7e57c2' }} />
                             </ListItemIcon>
                             <ListItemText
-                                primary={<Typography variant="subtitle1" sx={{ fontWeight: 'bold', color: '#ffffff'}}>Automation and Control</Typography>}
+                                primary={<Typography variant="subtitle1" component="p" sx={{ fontWeight: 'bold', color: '#ffffff'}}>Automation and Control</Typography>}
                                 secondary={
                                     <Typography sx={{ color: '#b0bec5' }}>
                                         Designing smarter, responsive, and user-friendly systems.
@@ -145,7 +148,7 @@ export class Home extends Component {
                                 <Explore sx={{ color: '#78909c' }} />
                             </ListItemIcon>
                             <ListItemText
-                                primary={<Typography variant="subtitle1" sx={{ fontWeight: 'bold', color: '#ffffff' }}>Innovation at the Edge</Typography>}
+                                primary={<Typography variant="subtitle1" component="p" sx={{ fontWeight: 'bold', color: '#ffffff' }}>Innovation at the Edge</Typography>}
                                 secondary={
                                     <Typography sx={{ color: '#b0bec5' }}>
                                         Exploring new possibilities where electronics, computing, and software meet.

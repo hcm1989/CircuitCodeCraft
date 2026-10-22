@@ -26,7 +26,7 @@ html {
   html {
     font-size: 16px;
   }
-  .custom-navbar-brand-item img {
+  .custom-navbar-brand-item {
     display: none;
   }
 }
@@ -40,11 +40,10 @@ html {
 }
 
 @media (max-width: 576px) {
-  .custom-navbar-brand img {
+  .custom-navbar-brand {
     display: none;
   }
   .custom-navbar-brand-item img {
     margin-left: 6px;
   }
-  
 }

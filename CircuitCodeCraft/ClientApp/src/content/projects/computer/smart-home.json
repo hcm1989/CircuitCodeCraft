@@ -1,0 +1,8 @@
+{
+  "slug": "smart-home",
+  "title": "Smart Home",
+  "section": "computer",
+  "path": "/main-projects/smart-home",
+  "order": 3,
+  "render": "fetch-data-sample"
+}

@@ -44,26 +44,3 @@
     justify-content: center;
     align-items: center;
 }
-
-/* Hide text and other elements in minimized state */
-.MuiDrawer paper[min-width="60px"] .MuiListItemText-root,
-.MuiDrawer-paper[min-width="60px"] .MuiTypography-root,
-.MuiDrawer-paper[min-width="60px"] .MuiCollapse-root,
-.MuiDrawer-paper[min-width="60px"] .custom-navbar-brand {
-    display: none;
-}
-
-html {
-    font-size: 14px;
-}
-@media (min-width: 768px) {
-    html {
-        font-size: 16px;
-        .MuiDrawer paper[min-width="60px"] .MuiListItemText-root,
-        .MuiDrawer-paper[min-width="60px"] .MuiTypography-root,
-        .MuiDrawer-paper[min-width="60px"] .MuiCollapse-root,
-        .MuiDrawer-paper[min-width="60px"] .custom-navbar-brand {
-            display: none;
-        }
-    }
-}

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "electrical",
+    "title": "Electrical",
+    "path": "/main-projects/electrical",
+    "placeholder": "Electrical Content"
+  },
+  {
+    "id": "computer",
+    "title": "Computer"
+  },
+  {
+    "id": "software",
+    "title": "Software",
+    "path": "/main-projects/software",
+    "placeholder": "Software Content"
+  }
+]
