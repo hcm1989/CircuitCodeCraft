@@ -1,8 +1,15 @@
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-
 builder.Services.AddControllersWithViews();
+
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.ListenAnyIP(7146, listenOptions =>
+    {
+        listenOptions.UseHttps("D:\\JetBrains\\RiderProjects\\CircuitCodeCraft\\.aspnet\\https\\aspnetapp.pfx", "nadinho18");
+    });
+});
 
 var app = builder.Build();
 
@@ -16,7 +23,6 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
-
 
 app.MapControllerRoute(
     name: "default",
