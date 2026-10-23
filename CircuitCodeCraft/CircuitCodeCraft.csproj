@@ -11,6 +11,7 @@
         <SpaProxyServerUrl>https://localhost:44413</SpaProxyServerUrl>
         <SpaProxyLaunchCommand>npm start</SpaProxyLaunchCommand>
         <ImplicitUsings>enable</ImplicitUsings>
+        <UserSecretsId>f3a8c2e1-6b47-4d9a-8e15-0c4d7a2b91f6</UserSecretsId>
     </PropertyGroup>
 
     <ItemGroup>

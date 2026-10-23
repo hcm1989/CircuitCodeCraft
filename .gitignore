@@ -1,1 +1,7 @@
 node_modules
+
+# Certificate private keys
+*.pfx
+*.p12
+*.key
+*.pem

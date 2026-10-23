@@ -1,15 +1,27 @@
+using System.Security.Cryptography.X509Certificates;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-builder.WebHost.ConfigureKestrel(options =>
+// A production certificate comes from user-secrets or environment variables.
+// With no path configured, Development uses the ASP.NET Core development certificate.
+var certificatePath = builder.Configuration["Kestrel:Certificates:Default:Path"];
+if (!string.IsNullOrWhiteSpace(certificatePath))
 {
-    options.ListenAnyIP(7146, listenOptions =>
+    var certificatePassword = builder.Configuration["Kestrel:Certificates:Default:Password"];
+    builder.WebHost.ConfigureKestrel(options =>
     {
-        listenOptions.UseHttps("D:\\JetBrains\\RiderProjects\\CircuitCodeCraft\\.aspnet\\https\\aspnetapp.pfx", "nadinho18");
+        options.ConfigureHttpsDefaults(httpsOptions =>
+        {
+            httpsOptions.ServerCertificate = new X509Certificate2(
+                certificatePath,
+                certificatePassword,
+                X509KeyStorageFlags.EphemeralKeySet);
+        });
     });
-});
+}
 
 var app = builder.Build();
 

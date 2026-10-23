@@ -177,6 +177,9 @@ ClientBin/
 *.dbmdl
 *.dbproj.schemaview
 *.pfx
+*.p12
+*.key
+*.pem
 *.publishsettings
 orleans.codegen.cs
 
