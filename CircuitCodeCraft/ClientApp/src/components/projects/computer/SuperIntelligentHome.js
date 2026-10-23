@@ -1,0 +1,44 @@
+import React from 'react';
+import { ProjectArticle } from '../ProjectArticle';
+
+const SHORT = 'SuperIntelligentHome is a smart home system I designed and built for my own house, from the switchboard up to the software. Asteroid M, a control hub with a Raspberry Pi, an ESP32-S3 and a relay module, switches the house circuits through contactors in the switchboard. Sentinel reads the state of the switchboard, Mystique sends the energy meter readings over Wi-Fi, and Apocalypse runs local AI. I control and monitor everything from a tablet with my own Magneto app.';
+
+const LONGER = [
+  'SuperIntelligentHome is a smart home system I designed and built for my own house. I worked on every layer, from the wiring in the switchboard up to the software I use every day.',
+  'At the centre is Asteroid M, a control hub with a Raspberry Pi, an ESP32-S3 and a relay module. It is wired to the switchboard, where it switches the house circuits through contactors K1 to K9 and a bus contactor, KB. The Raspberry Pi also runs the MQTT broker and Home Assistant, so all parts of the system can share data.',
+  'Around the hub, I built smaller parts with one clear job each. Sentinel reads the state of the breakers, the contactors and the panel door. Mystique reads the energy meter and sends the readings over Wi-Fi. Apocalypse, an NVIDIA Jetson Orin Nano, runs local AI on the home network. I control and monitor the whole house from a tablet running Magneto, my own app, which comes in a web version and a desktop version.',
+];
+
+export const FIGURES = Object.freeze([
+  Object.freeze({
+    src: '/images/superintelligenthome-diagram.png',
+    title: 'SuperIntelligentHome system overview',
+    alt: 'Diagram of SuperIntelligentHome. The switchboard with Sentinel and Mystique is connected to the Asteroid M hub (Raspberry Pi, ESP32-S3 and relay module). The hub, an NVIDIA Jetson Orin Nano (Apocalypse) and a tablet dashboard connect over Wi-Fi.',
+    maxWidth: 1600,
+  }),
+  Object.freeze({
+    src: '/images/superintelligenthome-photo.jpg',
+    title: 'The SuperIntelligentHome switchboard',
+    alt: 'Open switchboard in a wooden box. At the top left are three clear boxes with electronics. On the right are rows of labelled breakers and contactors, a power supply and a lot of wiring.',
+    maxWidth: 1149,
+  }),
+]);
+
+export function SuperIntelligentHome() {
+  return (
+    <ProjectArticle
+      title="SuperIntelligentHome"
+      linkNames={['Sentinel', 'Mystique']}
+      blocks={[
+        { text: SHORT },
+        FIGURES[0],
+        { text: LONGER[0] },
+        { text: LONGER[1] },
+        FIGURES[1],
+        { text: LONGER[2] },
+      ]}
+    />
+  );
+}
+
+SuperIntelligentHome.displayName = 'SuperIntelligentHome';

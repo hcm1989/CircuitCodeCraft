@@ -21,7 +21,16 @@ const TEMPLATE_PAGES = Object.freeze([
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-const ALLOWED_KEYS = new Set(['slug', 'title', 'discipline', 'source', 'Page']);
+const ALLOWED_KEYS = new Set([
+  'slug',
+  'title',
+  'discipline',
+  'source',
+  'Page',
+  'imageTitle',
+  'imageAlt',
+  'images',
+]);
 
 function distance(left, right) {
   const rows = Array.from({ length: left.length + 1 }, (_, index) => [index]);
@@ -60,7 +69,7 @@ function defineProject(input) {
     }
   }
 
-  const { slug, title, discipline, source, Page } = input;
+  const { slug, title, discipline, source, Page, imageTitle, imageAlt, images } = input;
   if (typeof slug !== 'string' || !SLUG.test(slug)) {
     throw new Error(
       `Project slug "${slug}" must be lowercase letters, numbers, and single hyphens.`,
@@ -96,6 +105,26 @@ function defineProject(input) {
     );
   }
 
+  if (imageTitle !== undefined && (typeof imageTitle !== 'string' || imageTitle.trim() === '')) {
+    throw new Error(`Project "${slug}" imageTitle must be text.`);
+  }
+  if (imageAlt !== undefined && (typeof imageAlt !== 'string' || imageAlt.trim() === '')) {
+    throw new Error(`Project "${slug}" imageAlt must be text.`);
+  }
+  if (images !== undefined) {
+    if (!Array.isArray(images)) {
+      throw new Error(`Project "${slug}" images must list a title and alt for each figure.`);
+    }
+    for (let index = 0; index < images.length; index += 1) {
+      const image = images[index];
+      const titleOk = image && typeof image.title === 'string' && image.title.trim() !== '';
+      const altOk = image && typeof image.alt === 'string' && image.alt.trim() !== '';
+      if (!titleOk || !altOk) {
+        throw new Error(`Project "${slug}" images must list a title and alt for each figure.`);
+      }
+    }
+  }
+
   const pageName = Page.displayName || Page.name;
   if (TEMPLATE_PAGES.includes(pageName)) {
     throw new Error(
@@ -103,7 +132,23 @@ function defineProject(input) {
     );
   }
 
-  return Object.freeze({ slug, title, discipline, source, Page });
+  const storedImages = images === undefined
+    ? undefined
+    : Object.freeze(images.map((image) => Object.freeze({
+      title: image.title,
+      alt: image.alt,
+    })));
+
+  return Object.freeze({
+    slug,
+    title,
+    discipline,
+    source,
+    Page,
+    imageTitle,
+    imageAlt,
+    images: storedImages,
+  });
 }
 
 module.exports = {
