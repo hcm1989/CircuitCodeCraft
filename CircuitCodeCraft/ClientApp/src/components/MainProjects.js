@@ -19,11 +19,9 @@ import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { ElectricBolt, Computer, Code } from '@mui/icons-material';
-import { OgooueHvac } from './projects/computer/OgooueHvac';
-import { Counter } from './Counter';
-import { FetchData } from './FetchData';
-import { Link } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import { NavbarBrand } from 'reactstrap';
+import { catalog } from '../projects/catalog';
 import './MainProjects.css';
 
 export { MainProjectsWithNavigate as MainProjects };
@@ -31,60 +29,50 @@ export { MainProjectsWithNavigate as MainProjects };
 const fullDrawerWidth = 260;
 const miniDrawerWidth = 68;
 
+const ICONS = {
+  electrical: ElectricBolt,
+  computer: Computer,
+  software: Code,
+};
+
+const ICON_COLOR = {
+  electrical: '#ffca28',
+  computer: '#00e5ff',
+  software: '#00e676',
+};
+
 function MainProjectsWithNavigate() {
-  const [openComputer, setOpenComputer] = useState(true);
-  const [selectedContent, setSelectedContent] = useState('ogooueHvac');
+  const location = useLocation();
+  const sections = catalog.sections().filter((section) => section.projects.length > 0);
+  const [manualOpen, setManualOpen] = useState({ computer: true });
   const [isDrawerMinimized, setIsDrawerMinimized] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const isMobile = useMediaQuery('(max-width: 768px)');
   const drawerWidth = isDrawerMinimized ? miniDrawerWidth : fullDrawerWidth;
 
-  const handleComputerClick = () => {
-    if (!isDrawerMinimized) {
-      setOpenComputer(!openComputer);
+  const sectionIsOpen = (section) => {
+    if (Object.prototype.hasOwnProperty.call(manualOpen, section.id)) {
+      return manualOpen[section.id];
     }
+    return section.projects.some((project) => project.href === location.pathname);
   };
 
-  const toggleMinimize = () => {
-    setIsDrawerMinimized(!isDrawerMinimized);
+  const toggleSection = (section) => {
+    if (isDrawerMinimized) {
+      return;
+    }
+    setManualOpen((current) => ({
+      ...current,
+      [section.id]: !sectionIsOpen(section),
+    }));
   };
 
   const handleDrawerClose = () => setDrawerOpen(false);
   const handleDrawerOpen = () => setDrawerOpen(true);
 
-  const handleSubmenuClick = (content) => {
-    setSelectedContent(content);
-    if (isMobile) {
-      setDrawerOpen(false);
-    }
-  };
-
-  const renderContent = () => {
-    switch (selectedContent) {
-      case 'ogooueHvac':
-        return <OgooueHvac />;
-      case 'counter':
-        return <Counter />;
-      case 'fetchData':
-        return <FetchData />;
-      case 'electrical':
-        return (
-          <div className="placeholder-panel">
-            <h3>Electrical</h3>
-            <p>Project modules coming online soon. Check back for circuit designs and power systems.</p>
-          </div>
-        );
-      case 'software':
-        return (
-          <div className="placeholder-panel">
-            <h3>Software</h3>
-            <p>Software project showcase is under construction. Stay tuned for apps and tools.</p>
-          </div>
-        );
-      default:
-        return null;
-    }
+  const toggleMinimize = () => {
+    setIsDrawerMinimized(!isDrawerMinimized);
   };
 
   return (
@@ -149,111 +137,69 @@ function MainProjectsWithNavigate() {
             </Typography>
           )}
 
-          <ListItemButton
-            selected={selectedContent === 'electrical'}
-            onClick={() => handleSubmenuClick('electrical')}
-            className="menu-item"
-            sx={{
-              mx: isDrawerMinimized ? 0 : 0.5,
-              justifyContent: isDrawerMinimized ? 'center' : 'flex-start',
-            }}
-          >
-            <ListItemIcon
-              sx={{
-                minWidth: isDrawerMinimized ? 'auto' : 36,
-                display: 'flex',
-                justifyContent: 'center',
-              }}
-            >
-              <ElectricBolt sx={{ color: '#ffca28' }} />
-            </ListItemIcon>
-            {!isDrawerMinimized && <ListItemText primary="Electrical" />}
-          </ListItemButton>
-
-          <ListItemButton
-            onClick={handleComputerClick}
-            className="menu-item"
-            selected={
-              selectedContent === 'ogooueHvac' ||
-              selectedContent === 'counter' ||
-              selectedContent === 'fetchData'
-            }
-            sx={{
-              mx: isDrawerMinimized ? 0 : 0.5,
-              justifyContent: isDrawerMinimized ? 'center' : 'flex-start',
-            }}
-          >
-            <ListItemIcon
-              sx={{
-                minWidth: isDrawerMinimized ? 'auto' : 36,
-                display: 'flex',
-                justifyContent: 'center',
-              }}
-            >
-              <Computer sx={{ color: '#00e5ff' }} />
-            </ListItemIcon>
-            {!isDrawerMinimized && <ListItemText primary="Computer" />}
-            {!isDrawerMinimized &&
-              (openComputer ? (
-                <ExpandLess sx={{ color: '#8ba3b8' }} />
-              ) : (
-                <ExpandMore sx={{ color: '#8ba3b8' }} />
-              ))}
-          </ListItemButton>
-
-          {!isDrawerMinimized && (
-            <Collapse in={openComputer} timeout="auto" unmountOnExit>
-              <List component="div" disablePadding sx={{ position: 'relative', pl: 1 }}>
-                <Box
+          {sections.map((section) => {
+            const Icon = ICONS[section.id];
+            const open = sectionIsOpen(section);
+            const sectionSelected = section.projects.some((project) => project.href === location.pathname);
+            return (
+              <React.Fragment key={section.id}>
+                <ListItemButton
+                  onClick={() => toggleSection(section)}
+                  className="menu-item"
+                  selected={sectionSelected}
                   sx={{
-                    position: 'absolute',
-                    left: 28,
-                    top: 4,
-                    bottom: 4,
-                    width: 2,
-                    borderRadius: 1,
-                    background: 'linear-gradient(180deg, #00e5ff55, #7c4dff44)',
+                    mx: isDrawerMinimized ? 0 : 0.5,
+                    justifyContent: isDrawerMinimized ? 'center' : 'flex-start',
                   }}
-                />
-                {[
-                  { id: 'ogooueHvac', label: 'Ogooué HVAC' },
-                  { id: 'counter', label: 'Traffic' },
-                  { id: 'fetchData', label: 'Smart Home' },
-                ].map((item) => (
-                  <ListItemButton
-                    key={item.id}
-                    className="submenu-item"
-                    sx={{ pl: 2, mx: 2.5, my: 0.25 }}
-                    onClick={() => handleSubmenuClick(item.id)}
-                    selected={selectedContent === item.id}
+                >
+                  <ListItemIcon
+                    sx={{
+                      minWidth: isDrawerMinimized ? 'auto' : 36,
+                      display: 'flex',
+                      justifyContent: 'center',
+                    }}
                   >
-                    <ListItemText primary={item.label} />
-                  </ListItemButton>
-                ))}
-              </List>
-            </Collapse>
-          )}
+                    {Icon ? <Icon sx={{ color: ICON_COLOR[section.id] }} /> : null}
+                  </ListItemIcon>
+                  {!isDrawerMinimized && <ListItemText primary={section.title} />}
+                  {!isDrawerMinimized && (
+                    open ? <ExpandLess sx={{ color: '#8ba3b8' }} /> : <ExpandMore sx={{ color: '#8ba3b8' }} />
+                  )}
+                </ListItemButton>
 
-          <ListItemButton
-            onClick={() => handleSubmenuClick('software')}
-            selected={selectedContent === 'software'}
-            className="menu-item"
-            sx={{
-              mx: isDrawerMinimized ? 0 : 0.5,
-              justifyContent: isDrawerMinimized ? 'center' : 'flex-start',
-            }}
-          >
-            <ListItemIcon
-              sx={{
-                minWidth: isDrawerMinimized ? 'auto' : 36,
-                display: 'flex',
-                justifyContent: 'center',
-              }}
-            >
-              <Code sx={{ color: '#00e676' }} />
-            </ListItemIcon>
-            {!isDrawerMinimized && <ListItemText primary="Software" />}
-          </ListItemButton>
+                {!isDrawerMinimized && (
+                  <Collapse in={open} timeout="auto" unmountOnExit>
+                    <List component="div" disablePadding sx={{ position: 'relative', pl: 1 }}>
+                      <Box
+                        sx={{
+                          position: 'absolute',
+                          left: 28,
+                          top: 4,
+                          bottom: 4,
+                          width: 2,
+                          borderRadius: 1,
+                          background: 'linear-gradient(180deg, #00e5ff55, #7c4dff44)',
+                        }}
+                      />
+                      {section.projects.map((project) => (
+                        <ListItemButton
+                          key={project.slug}
+                          className="submenu-item"
+                          sx={{ pl: 2, mx: 2.5, my: 0.25 }}
+                          component={Link}
+                          to={project.href}
+                          selected={location.pathname === project.href}
+                          onClick={isMobile ? handleDrawerClose : undefined}
+                        >
+                          <ListItemText primary={project.title} />
+                        </ListItemButton>
+                      ))}
+                    </List>
+                  </Collapse>
+                )}
+              </React.Fragment>
+            );
+          })}
         </List>
 
         {!isMobile && (
@@ -318,7 +264,7 @@ function MainProjectsWithNavigate() {
           </AppBar>
         )}
         {isMobile && <Toolbar />}
-        {renderContent()}
+        <Outlet />
       </Box>
     </Box>
   );
