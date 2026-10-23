@@ -3,12 +3,15 @@ import { Navigate } from 'react-router-dom';
 import { OgooueHvac } from '../components/projects/computer/OgooueHvac';
 import { DISCIPLINES, PROJECTS_PATH, defineProject } from './defineProject';
 
+// restore when CircuitCodeCraft and Smart-HVAC-Energy-Management go public
+const showPublicSource = false;
+
 const FINISHED = Object.freeze([
   defineProject({
     slug: 'ogooue-hvac',
     title: 'Ogooué HVAC',
     discipline: 'computer',
-    source: 'https://github.com/hcm1989/Smart-HVAC-Energy-Management',
+    source: showPublicSource ? 'https://github.com/hcm1989/Smart-HVAC-Energy-Management' : undefined,
     Page: OgooueHvac,
   }),
 ]);
