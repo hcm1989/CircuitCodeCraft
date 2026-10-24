@@ -1,12 +1,12 @@
 import React from 'react';
 import { ProjectArticle } from '../ProjectArticle';
 
-const SHORT = 'SuperIntelligentHome is a smart home system I designed and built for my own house, from the switchboard up to the software. Asteroid M, a control hub with a Raspberry Pi, an ESP32-S3 and a relay module, switches the house circuits through contactors in the switchboard. Sentinel reads the state of the switchboard, Mystique sends the energy meter readings over Wi-Fi, and Apocalypse runs local AI. I control and monitor everything from a tablet with my own Magneto app.';
+const SHORT = 'SuperIntelligentHome is a smart home system I designed and built for my own house, from the switchboard up to the software. Asteroid M, a control hub with a Raspberry Pi, an ESP32-S3 and a relay module, switches the house circuits through contactors in the switchboard. Sentinel reads the state of the switchboard, Mystique sends the energy meter readings over Wi-Fi, and Apocalypse runs local AI. I control and monitor everything with Magneto, my own app, which runs on my desktop computer and is shown on a tablet.';
 
 const LONGER = [
   'SuperIntelligentHome is a smart home system I designed and built for my own house. I worked on every layer, from the wiring in the switchboard up to the software I use every day.',
   'At the centre is Asteroid M, a control hub with a Raspberry Pi, an ESP32-S3 and a relay module. It is wired to the switchboard, where it switches the house circuits through contactors K1 to K9 and a bus contactor, KB. The Raspberry Pi also runs the MQTT broker and Home Assistant, so all parts of the system can share data.',
-  'Around the hub, I built smaller parts with one clear job each. Sentinel reads the state of the breakers, the contactors and the panel door. Mystique reads the energy meter and sends the readings over Wi-Fi. Apocalypse, an NVIDIA Jetson Orin Nano, runs local AI on the home network. I control and monitor the whole house from a tablet running Magneto, my own app, which comes in a web version and a desktop version.',
+  'Around the hub, I built smaller parts with one clear job each. Sentinel reads the state of the breakers, the contactors and the panel door. Mystique reads the energy meter and sends the readings over Wi-Fi. Apocalypse, an NVIDIA Jetson Orin Nano, runs local AI on the home network. I control and monitor the whole house with Magneto, my own app. It has a web version and a desktop version, and both run on my desktop computer. A tablet shows the web page or the desktop app.',
 ];
 
 export const FIGURES = Object.freeze([
