@@ -101,12 +101,29 @@ export class OgooueHvac extends Component {
                             color: '#8ba3b8',
                             lineHeight: 1.85,
                             textAlign: 'justify',
+                            mb: 2,
                         }}
                     >
-                        The purpose of this project is to use Industry 4.0 technologies to optimize energy
-                        consumption in HVAC (Heating, Ventilation, and Air Conditioning) systems. The goal is
-                        to improve the construction process of building HVAC panels, as shown in Figure 1, making
-                        them more energy-efficient and easier to maintain or repair.
+                        For my master's dissertation in Electrical and Computer Engineering at ESTSetúbal (IPS)
+                        in 2022, I designed and built this system myself, with support from Mgert Engenharia.
+                        It stayed a prototype. I used Industry 4.0 technologies to optimize energy use in HVAC
+                        (Heating, Ventilation, and Air Conditioning) systems, and to improve how HVAC panels are
+                        built, as shown in Figure 1, so they are more energy-efficient and easier to maintain or
+                        repair.
+                    </Typography>
+                    <Typography
+                        variant="body1"
+                        sx={{
+                            color: '#8ba3b8',
+                            lineHeight: 1.85,
+                            textAlign: 'justify',
+                        }}
+                    >
+                        Traditional HVAC panels are controlled locally with selector switches, LED boards and
+                        time relays, so even a small change needs a visit to the panel. I drew the electrical
+                        schematics and built a 400 V panel with protection, contactors, a two-speed drive for a
+                        smoke-extraction fan, and safety inputs for the fire alarm, the CO sensor and the
+                        emergency button.
                     </Typography>
                 </Box>
 
@@ -147,18 +164,42 @@ export class OgooueHvac extends Component {
                             mb: 2,
                         }}
                     >
-                        A prototype HVAC panel energy management system was developed; its block diagram is
-                        shown in Figure 2. The system comprises one or more Remote Modules, based on the ESP32-S2
-                        microcontroller, and a Central Unit consisting of a Raspberry Pi equipped with a 7-inch
-                        touchscreen.
+                        The block diagram is shown in Figure 2. I used one or more remote modules based on the
+                        ESP32-S2, with isolated inputs and relay outputs. The central unit is a Raspberry Pi 4
+                        with a 7-inch touch screen.
                     </Typography>
-                    <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
+                    <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5, mb: 2 }}>
                         <WifiIcon sx={{ color: '#7c4dff', fontSize: 20, mt: 0.3 }} />
                         <Typography sx={{ color: '#8ba3b8', lineHeight: 1.85, textAlign: 'justify' }}>
-                            The Central Unit communicates with the Remote Modules via Wi-Fi. Additionally, the
-                            energy meter transmits data to the Central Unit through a Modbus RTU connection.
+                            The central unit talks to the remote modules over Wi-Fi with MQTT. It also reads a
+                            Socomec three-phase energy meter over Modbus RTU.
                         </Typography>
                     </Box>
+                    <Typography
+                        variant="body1"
+                        sx={{
+                            color: '#8ba3b8',
+                            lineHeight: 1.85,
+                            textAlign: 'justify',
+                            mb: 2,
+                        }}
+                    >
+                        The Raspberry Pi runs a Django application with Channels, Celery, Redis, RabbitMQ (MQTT)
+                        and SQLite. It shows live fan status and energy data, keeps 24 hours of history, and
+                        handles schedules, temperature setpoints with door and window interlocks, and fire-alarm
+                        priority. It sheds load by priority.
+                    </Typography>
+                    <Typography
+                        variant="body1"
+                        sx={{
+                            color: '#8ba3b8',
+                            lineHeight: 1.85,
+                            textAlign: 'justify',
+                        }}
+                    >
+                        In a test with a 1.2 kW limit, it switched off the lower-priority fan when the load
+                        reached 1.82 kW and started it again when the load dropped.
+                    </Typography>
                 </Box>
 
                 <figure
