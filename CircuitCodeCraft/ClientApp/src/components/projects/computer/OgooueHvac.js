@@ -120,7 +120,7 @@ export class OgooueHvac extends Component {
                     }}
                 >
                     <img
-                        src="/images/IMG-20220508-WA0016_resized_1.jpg"
+                        src="/images/p063-panel-interior-labelled-crop.png"
                         className="figure-img img-fluid rounded"
                         alt="HVAC electrical panel"
                         style={{ width: '100%', maxWidth: 450 }}
@@ -170,7 +170,7 @@ export class OgooueHvac extends Component {
                     }}
                 >
                     <img
-                        src="/images/block_diagram.png"
+                        src="/images/p056-system-architecture-crop.png"
                         className="figure-img img-fluid rounded"
                         alt="Block diagram of the HVAC energy management prototype"
                         style={{ width: '100%', maxWidth: 700 }}
