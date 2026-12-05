@@ -62,43 +62,16 @@
   color: #8ba3b8;
 }
 
-.project-group {
-  --accent: #00e5ff;
-  margin: 0.35rem 0.75rem 0.15rem;
-  padding: 0.35rem 0.35rem 0.45rem;
-  border-radius: 12px;
-}
-
-.project-group.is-current {
-  background: color-mix(in srgb, var(--accent) 7%, transparent);
-}
-
-.project-group-label {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.55rem 0.2rem;
-  color: var(--accent);
-  font-family: "Orbitron", system-ui, sans-serif;
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.project-group-label .MuiSvgIcon-root {
-  color: var(--accent);
-}
-
-.project-group ul {
+.project-list {
   list-style: none;
-  margin: 0;
+  margin: 0.35rem 0.75rem 0;
   padding: 0;
 }
 
 .project-link {
   display: block;
-  margin: 0.15rem 0 0.15rem 0.85rem;
-  padding: 0.55rem 0.75rem;
+  margin: 0.2rem 0;
+  padding: 0.6rem 0.8rem;
   border-radius: 8px;
   border-left: 2px solid transparent;
   color: #b7c6d4;
@@ -119,12 +92,12 @@
 .project-link.is-current {
   color: #f4fbff;
   text-shadow: none;
-  border-left-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-left-color: #00e5ff;
+  background: rgba(0, 229, 255, 0.16);
 }
 
 .project-link:focus-visible {
-  outline: 2px solid var(--accent, #00e5ff);
+  outline: 2px solid #00e5ff;
   outline-offset: 2px;
 }
 
@@ -142,12 +115,6 @@
   min-width: 24px;
   width: 24px;
   height: 24px;
-}
-
-.project-group-label .MuiSvgIcon-root {
-  width: 18px;
-  height: 18px;
-  min-width: 18px;
 }
 
 .projects-divider {

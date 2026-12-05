@@ -4,7 +4,6 @@ import MenuIcon from '@mui/icons-material/Menu';
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { ElectricBolt, Computer, Code } from '@mui/icons-material';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { catalog } from '../projects/catalog';
 import './MainProjects.css';
@@ -13,19 +12,7 @@ export { MainProjectsWithNavigate as MainProjects };
 
 const DRAWER_WIDTH = 280;
 
-const ICONS = {
-  electrical: ElectricBolt,
-  computer: Computer,
-  software: Code,
-};
-
-const ICON_COLOR = {
-  electrical: '#ffca28',
-  computer: '#00e5ff',
-  software: '#00e676',
-};
-
-function ProjectNav({ sections, pathname, onNavigate }) {
+function ProjectNav({ projects, pathname, onNavigate }) {
   return (
     <nav className="project-nav" aria-label="Projects">
       <Link to="/" className="project-nav-home" onClick={onNavigate}>
@@ -35,46 +22,30 @@ function ProjectNav({ sections, pathname, onNavigate }) {
 
       <p className="project-nav-kicker">Projects</p>
 
-      {sections.map((section) => {
-        const Icon = ICONS[section.id];
-        const groupCurrent = section.projects.some((project) => project.href === pathname);
-        return (
-          <div
-            key={section.id}
-            className={groupCurrent ? 'project-group is-current' : 'project-group'}
-            style={{ '--accent': ICON_COLOR[section.id] }}
-          >
-            <div className="project-group-label">
-              {Icon ? <Icon aria-hidden="true" /> : null}
-              <span>{section.title}</span>
-            </div>
-            <ul>
-              {section.projects.map((project) => {
-                const current = pathname === project.href;
-                return (
-                  <li key={project.slug}>
-                    <Link
-                      to={project.href}
-                      className={current ? 'project-link is-current' : 'project-link'}
-                      aria-current={current ? 'page' : undefined}
-                      onClick={onNavigate}
-                    >
-                      {project.title}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        );
-      })}
+      <ul className="project-list">
+        {projects.map((project) => {
+          const current = pathname === project.href;
+          return (
+            <li key={project.slug}>
+              <Link
+                to={project.href}
+                className={current ? 'project-link is-current' : 'project-link'}
+                aria-current={current ? 'page' : undefined}
+                onClick={onNavigate}
+              >
+                {project.title}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </nav>
   );
 }
 
 function MainProjectsWithNavigate() {
   const location = useLocation();
-  const sections = catalog.sections().filter((section) => section.projects.length > 0);
+  const projects = catalog.sections().flatMap((section) => section.projects);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const isMobile = useMediaQuery('(max-width: 768px)');
 
@@ -100,7 +71,7 @@ function MainProjectsWithNavigate() {
         }}
       >
         <ProjectNav
-          sections={sections}
+          projects={projects}
           pathname={location.pathname}
           onNavigate={isMobile ? closeDrawer : undefined}
         />
