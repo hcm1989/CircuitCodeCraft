@@ -15,8 +15,7 @@
   <component name="ChangeListManager">
     <list default="true" id="aff288c2-bd4e-43a2-bb76-c67039861e95" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.CircuitCodeCraft/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.CircuitCodeCraft/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CircuitCodeCraft/ClientApp/src/components/MainProjects.css" beforeDir="false" afterPath="$PROJECT_DIR$/CircuitCodeCraft/ClientApp/src/components/MainProjects.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CircuitCodeCraft/ClientApp/src/components/projects/computer/OgooueHvac.js" beforeDir="false" afterPath="$PROJECT_DIR$/CircuitCodeCraft/ClientApp/src/components/projects/computer/OgooueHvac.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CircuitCodeCraft/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/CircuitCodeCraft/appsettings.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -53,7 +52,6 @@
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
-    <option name="UPDATE_TYPE" value="REBASE" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
   &quot;lastFilter&quot;: {}
@@ -76,7 +74,6 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/ae7b821dd3ae45b4a8027ef197e5363fb1e910/93/4c9c3d05/ExceptionDispatchInfo.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/CircuitCodeCraft/ClientApp/package-lock.json" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">
@@ -84,6 +81,65 @@
     <urls />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000023645547866" />
+      <entry key="MS500" value="1.0749462446119447" />
+      <entry key="S2" value="1.523223774018721" />
+      <entry key="S5" value="1.7717470669747617" />
+      <entry key="S10" value="1.8784913585088712" />
+      <entry key="S30" value="1.9577360419034888" />
+      <entry key="S60" value="1.9786398938851248" />
+      <entry key="M2" value="1.989262297818493" />
+      <entry key="M5" value="1.9956910089761855" />
+      <entry key="M10" value="1.997916866676628" />
+      <entry key="M15" value="2.0003192902153044" />
+      <entry key="M30" value="2.0412053883350874" />
+      <entry key="H1" value="2.2050493972299003" />
+      <entry key="H2" value="2.5535197051004084" />
+      <entry key="H4" value="3.9418200344551746" />
+      <entry key="D1" value="13.420311022455321" />
+      <entry key="W1" value="18.052868892808643" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.8235929114411865" />
+      <entry key="MS500" value="1.03362164367891" />
+      <entry key="S2" value="1.5077959671966086" />
+      <entry key="S5" value="1.7644569695119146" />
+      <entry key="S10" value="1.8746060317958178" />
+      <entry key="S30" value="1.9563814666222907" />
+      <entry key="S60" value="1.977954762250125" />
+      <entry key="M2" value="1.9889177389536077" />
+      <entry key="M5" value="1.9955527029420308" />
+      <entry key="M10" value="1.9978476281295248" />
+      <entry key="M15" value="2.000273040582672" />
+      <entry key="M30" value="2.0411813883471934" />
+      <entry key="H1" value="2.205035636834014" />
+      <entry key="H2" value="2.553511279735319" />
+      <entry key="H4" value="3.9418139488509674" />
+      <entry key="D1" value="13.4203081342524" />
+      <entry key="W1" value="18.05286834989072" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6
 }</component>
@@ -92,32 +148,42 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Launch Settings Profile.CircuitCodeCraft.executor": "Run",
-    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "master",
-    "ignore.virus.scanning.warn.message": "true",
-    "list.type.of.created.stylesheet": "CSS",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "com.github.copilot.settings.ApplicationConfigurable",
-    "ts.external.directory.path": "D:\\JetBrains\\RiderProjects\\CircuitCodeCraft\\CircuitCodeCraft\\ClientApp\\node_modules\\typescript\\lib",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Launch Settings Profile.CircuitCodeCraft.executor&quot;: &quot;Run&quot;,
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.github.copilot.settings.ApplicationConfigurable&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;D:\\JetBrains\\RiderProjects\\CircuitCodeCraft\\CircuitCodeCraft\\ClientApp\\node_modules\\typescript\\lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "ChangesTree.GroupingKeys": [
-      "repository"
+  &quot;keyToStringList&quot;: {
+    &quot;ChangesTree.GroupingKeys&quot;: [
+      &quot;repository&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected=".NET Launch Settings Profile.CircuitCodeCraft">
     <configuration name="CircuitCodeCraft" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/CircuitCodeCraft/CircuitCodeCraft.csproj" />
@@ -226,6 +292,8 @@
       <workItem from="1754917152978" duration="5441000" />
       <workItem from="1754994902353" duration="352000" />
       <workItem from="1754995428067" duration="4518000" />
+      <workItem from="1793059451343" duration="412000" />
+      <workItem from="1793199018634" duration="629000" />
     </task>
     <task id="LOCAL-00001" summary="description about important modules on HVAC.">
       <option name="closed" value="true" />
@@ -331,7 +399,23 @@
       <option name="project" value="LOCAL" />
       <updated>1792720395189</updated>
     </task>
-    <option name="localTasksCounter" value="14" />
+    <task id="LOCAL-00014" summary="Restore local version of MainProjects and related files 2">
+      <option name="closed" value="true" />
+      <created>1792761057334</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1792761057334</updated>
+    </task>
+    <task id="LOCAL-00015" summary="update launch settings">
+      <option name="closed" value="true" />
+      <created>1792769293998</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1792769293998</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -397,7 +481,9 @@
     <MESSAGE value="change the navbarto vertical" />
     <MESSAGE value="Fix menu on vertical." />
     <MESSAGE value="Restore local version of MainProjects and related files" />
-    <option name="LAST_COMMIT_MESSAGE" value="Restore local version of MainProjects and related files" />
+    <MESSAGE value="Restore local version of MainProjects and related files 2" />
+    <MESSAGE value="update launch settings" />
+    <option name="LAST_COMMIT_MESSAGE" value="update launch settings" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
