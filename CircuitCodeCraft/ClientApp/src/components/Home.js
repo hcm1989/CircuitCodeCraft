@@ -1,76 +1,31 @@
 import React, { Component } from 'react';
 import Avatar from '@mui/material/Avatar';
-import {
-  Container,
-  Typography,
-  Box,
-  Button,
-  Grid,
-  Chip,
-} from '@mui/material';
-import {
-  ElectricBolt,
-  Computer,
-  Code,
-  IntegrationInstructions,
-  AutoFixHigh,
-  Explore,
-  ArrowForward,
-} from '@mui/icons-material';
+import { Container, Typography, Box, Button } from '@mui/material';
+import { ArrowForward, GitHub, PrecisionManufacturing, X } from '@mui/icons-material';
 import { Link as RouterLink } from 'react-router-dom';
 
-const expertise = [
-  {
-    icon: ElectricBolt,
-    color: '#ffca28',
-    title: 'Electrical Engineering',
-    text: 'From designing circuits to optimizing power systems — efficiency and reliability in every build.',
-  },
-  {
-    icon: Computer,
-    color: '#00e5ff',
-    title: 'Computer Engineering',
-    text: 'Hardware design, embedded systems, and seamless hardware–software integration.',
-  },
-  {
-    icon: Code,
-    color: '#00e676',
-    title: 'Software Development',
-    text: 'Intuitive, high-performance software that powers the hardware I design.',
-  },
+const spectrum = [
+  { label: 'AI', accent: '#7c4dff' },
+  { label: 'Embedded', accent: '#00e5ff' },
+  { label: 'IoT', accent: '#40c4ff' },
+  { label: 'Energy', accent: '#ffca28' },
+  { label: '3D Print', accent: '#ff2e97' },
+  { label: 'HVAC', accent: '#00e676' },
 ];
 
-const portfolioFocus = [
+const accounts = [
   {
-    icon: IntegrationInstructions,
-    color: '#ff2e97',
-    title: 'Integrated Systems',
-    text: 'Projects where hardware and software collaborate to solve real-world problems.',
+    name: 'X',
+    href: 'https://x.com/heldercmateus',
+    label: 'Hélder Mateus on X',
+    Icon: X,
   },
   {
-    icon: AutoFixHigh,
-    color: '#7c4dff',
-    title: 'Automation & Control',
-    text: 'Smarter, responsive, and user-friendly systems for Industry 4.0.',
+    name: 'GitHub',
+    href: 'https://github.com/hcm1989',
+    label: 'Hélder Mateus on GitHub',
+    Icon: GitHub,
   },
-  {
-    icon: Explore,
-    color: '#40c4ff',
-    title: 'Innovation at the Edge',
-    text: 'Exploring new possibilities where electronics, computing, and software meet.',
-  },
-];
-
-const techStack = [
-  'ESP32',
-  'Raspberry Pi',
-  'Modbus',
-  'HVAC',
-  'Embedded',
-  'C# / .NET',
-  'React',
-  'IoT',
-  'Industry 4.0',
 ];
 
 export class Home extends Component {
@@ -87,7 +42,6 @@ export class Home extends Component {
           px: { xs: 0, sm: 1 },
         }}
       >
-        {/* ========== HERO ========== */}
         <Box
           className="glass-panel"
           sx={{
@@ -99,7 +53,6 @@ export class Home extends Component {
             overflow: 'hidden',
           }}
         >
-          {/* Corner accents */}
           <Box
             sx={{
               position: 'absolute',
@@ -184,27 +137,12 @@ export class Home extends Component {
 
           <div className="hero-line" />
 
-          <Typography
-            sx={{
-              color: '#8ba3b8',
-              maxWidth: 560,
-              mx: 'auto',
-              fontSize: { xs: '0.95rem', md: '1.05rem' },
-              mb: 3,
-            }}
-          >
-            I blend electrical, computer, and software technologies to craft
-            innovative systems — from embedded IoT to industrial energy management.
-          </Typography>
+          <p className="lead-copy">
+            I work with AI, embedded systems, IoT, energy, 3D printing, and HVAC.
+            I like to bring these areas together in real systems.
+          </p>
 
-          <Box
-            sx={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'center',
-              gap: 1.5,
-            }}
-          >
+          <div className="account-row">
             <Button
               className="btn-neon"
               component={RouterLink}
@@ -213,132 +151,68 @@ export class Home extends Component {
             >
               Explore Projects
             </Button>
-            <Button
-              className="btn-neon-outline"
-              component={RouterLink}
-              to="/main-projects"
-            >
-              Browse Work
-            </Button>
-          </Box>
+            {accounts.map((account) => {
+              const Icon = account.Icon;
+              return (
+                <a
+                  key={account.name}
+                  className={account.name === 'X' ? 'account-link account-link-mark' : 'account-link'}
+                  href={account.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={account.label}
+                >
+                  <Icon sx={{ fontSize: 18 }} />
+                  {account.name === 'X' ? null : account.name}
+                </a>
+              );
+            })}
+          </div>
         </Box>
 
-        {/* ========== TECH STACK ========== */}
         <Box sx={{ textAlign: 'center', mb: 5 }}>
           <div className="section-label" style={{ justifyContent: 'center' }}>
             Tech Spectrum
           </div>
-          <Box sx={{ mt: 1.5, display: 'flex', flexWrap: 'wrap', justifyContent: 'center' }}>
-            {techStack.map((tag) => (
-              <span key={tag} className="tech-tag">
-                {tag}
-              </span>
+          <p className="section-note">The areas I work in.</p>
+          <div className="spectrum-grid">
+            {spectrum.map((item) => (
+              <div
+                key={item.label}
+                className="spectrum-item"
+                style={{ '--accent': item.accent }}
+              >
+                {item.label}
+              </div>
             ))}
-          </Box>
+          </div>
         </Box>
 
-        {/* ========== EXPERTISE ========== */}
-        <Box sx={{ mb: 5 }}>
-          <Typography
-            component="h2"
-            className="tech-title"
-            sx={{
-              fontSize: { xs: '1.2rem', md: '1.4rem' },
-              color: '#e8f4ff',
-              mb: 0.5,
-            }}
-          >
-            My Expertise
-          </Typography>
-          <div className="section-label">Core Domains</div>
-
-          <Grid container spacing={2.5} sx={{ mt: 1 }}>
-            {expertise.map((item) => {
-              const Icon = item.icon;
-              return (
-                <Grid size={{ xs: 12, md: 4 }} key={item.title}>
-                  <Box className="tech-card" sx={{ height: '100%' }}>
-                    <Box
-                      sx={{
-                        width: 48,
-                        height: 48,
-                        borderRadius: '12px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        mb: 2,
-                        background: `rgba(${item.color === '#ffca28' ? '255,202,40' : item.color === '#00e5ff' ? '0,229,255' : '0,230,118'}, 0.1)`,
-                        border: `1px solid ${item.color}44`,
-                        boxShadow: `0 0 16px ${item.color}22`,
-                      }}
-                    >
-                      <Icon sx={{ color: item.color, fontSize: 28 }} />
-                    </Box>
-                    <Typography
-                      className="tech-title"
-                      sx={{
-                        fontSize: '0.95rem',
-                        mb: 1,
-                        color: '#e8f4ff',
-                        letterSpacing: '0.04em',
-                      }}
-                    >
-                      {item.title}
-                    </Typography>
-                    <Typography sx={{ color: '#8ba3b8', fontSize: '0.92rem' }}>
-                      {item.text}
-                    </Typography>
-                  </Box>
-                </Grid>
-              );
-            })}
-          </Grid>
+        <Box className="glass-panel control-panel" sx={{ mb: 5 }}>
+          <div className="control-mark" aria-hidden="true">
+            <PrecisionManufacturing sx={{ fontSize: 30 }} />
+          </div>
+          <div>
+            <div className="section-label">Where I add AI</div>
+            <Typography
+              component="h2"
+              className="tech-title"
+              sx={{
+                fontSize: { xs: '1.2rem', md: '1.45rem' },
+                color: '#e8f4ff',
+                mb: 1,
+              }}
+            >
+              Automation &amp; Control
+            </Typography>
+            <p className="control-copy">
+              This is the kind of work I enjoy most. I design automation and
+              control, and I like to put AI inside these systems, so they can
+              notice what is happening and act on their own.
+            </p>
+          </div>
         </Box>
 
-        {/* ========== PORTFOLIO FOCUS ========== */}
-        <Box sx={{ mb: 5 }}>
-          <Typography
-            component="h2"
-            className="tech-title"
-            sx={{
-              fontSize: { xs: '1.2rem', md: '1.4rem' },
-              color: '#e8f4ff',
-              mb: 0.5,
-            }}
-          >
-            Portfolio Focus
-          </Typography>
-          <div className="section-label">What I Build</div>
-
-          <Grid container spacing={2.5} sx={{ mt: 1 }}>
-            {portfolioFocus.map((item) => {
-              const Icon = item.icon;
-              return (
-                <Grid size={{ xs: 12, md: 4 }} key={item.title}>
-                  <Box className="tech-card" sx={{ height: '100%' }}>
-                    <Icon sx={{ color: item.color, fontSize: 32, mb: 1.5 }} />
-                    <Typography
-                      className="tech-title"
-                      sx={{
-                        fontSize: '0.95rem',
-                        mb: 1,
-                        color: '#e8f4ff',
-                        letterSpacing: '0.04em',
-                      }}
-                    >
-                      {item.title}
-                    </Typography>
-                    <Typography sx={{ color: '#8ba3b8', fontSize: '0.92rem' }}>
-                      {item.text}
-                    </Typography>
-                  </Box>
-                </Grid>
-              );
-            })}
-          </Grid>
-        </Box>
-
-        {/* ========== CTA FOOTER ========== */}
         <Box
           className="glass-panel"
           sx={{
@@ -347,19 +221,6 @@ export class Home extends Component {
             py: { xs: 3.5, md: 4.5 },
           }}
         >
-          <Chip
-            label="OPEN TO COLLABORATION"
-            size="small"
-            sx={{
-              mb: 2,
-              fontFamily: '"Orbitron", sans-serif',
-              fontSize: '0.65rem',
-              letterSpacing: '0.12em',
-              color: '#00e5ff',
-              border: '1px solid rgba(0,229,255,0.35)',
-              background: 'rgba(0,229,255,0.08)',
-            }}
-          />
           <Typography
             className="tech-title"
             sx={{
@@ -368,28 +229,18 @@ export class Home extends Component {
               color: '#e8f4ff',
             }}
           >
-            Let&apos;s build the next system
+            See it in a real build
           </Typography>
-          <Typography
-            sx={{
-              mb: 3,
-              maxWidth: 560,
-              mx: 'auto',
-              color: '#8ba3b8',
-              fontSize: '0.95rem',
-            }}
-          >
-            I share knowledge through project logs, insights, and tutorials.
-            Explore my work, learn from real builds, or reach out if you share
-            a passion for interdisciplinary engineering.
-          </Typography>
+          <p className="lead-copy lead-copy-tight">
+            The project pages show how this work looks in practice.
+          </p>
           <Button
             className="btn-neon"
             component={RouterLink}
             to="/main-projects"
             endIcon={<ArrowForward />}
           >
-            View All Projects
+            View Projects
           </Button>
         </Box>
       </Container>
