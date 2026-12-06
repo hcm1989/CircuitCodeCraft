@@ -8,6 +8,7 @@ import { publicSrc } from '../publicSrc';
 const spectrum = [
   { label: 'Energy', accent: '#7c4dff' },
   { label: 'Embedded', accent: '#00e5ff' },
+  { label: 'PCB', accent: '#ff9100' },
   { label: 'Communication Protocols', accent: '#40c4ff' },
   { label: 'AI', accent: '#ffca28' },
   { label: '3D Print', accent: '#ff2e97' },
@@ -139,7 +140,7 @@ export class Home extends Component {
           <div className="hero-line" />
 
           <p className="lead-copy">
-            I work with AI, embedded systems, communication protocols, energy, 3D printing, and HVAC.
+            I work with AI, embedded systems, PCBs, communication protocols, energy, 3D printing, and HVAC.
             I like to bring these areas together in real systems.
           </p>
 
