@@ -1,13 +1,9 @@
 import React from 'react';
-import { ProjectArticle } from '../ProjectArticle';
-
-const SHORT = 'SuperIntelligentHome is a smart home system I designed and built for my own house, from the Switchboard up to the software. Asteroid M, a control hub with a Raspberry Pi, an ESP32-S3 and a relay module, switches the house circuits through contactors in the Switchboard. Sentinel reads the state of the Switchboard, Mystique sends the energy meter readings over Wi-Fi, and Apocalypse runs local AI. I control and monitor everything with Magneto, my own app, which runs on my desktop computer and is shown on a tablet.';
-
-const LONGER = [
-  'SuperIntelligentHome is a smart home system I designed and built for my own house. I worked on every layer, from the wiring in the Switchboard up to the software. I rebuilt the main house Switchboard. It has a separate box for Sentinel, the I2C expansion I/O, a separate box for the PCB terminal blocks, and a separate box for Mystique, the RS485-to-Wi-Fi converter for the energy meter. I wired the manual command so it controls the power circuits. I also added a door sensor and addressable LED strips.',
-  'At the centre is Asteroid M, a control hub with a Raspberry Pi, an ESP32-S3 and a relay module. It sits in a sealed box with a clear cover. The relay outputs drive the lights and appliances. The box also has plenty of I/O, a temperature sensor and cooling fans, and there is room to grow. It is wired to the Switchboard, where it switches each circuit on or off through contactors K1 to K9 and a bus contactor, KB. The circuits include the kitchen, the bathroom, the lighting and the sockets. The Raspberry Pi also runs the MQTT broker and Home Assistant.',
-  'Around the hub, I built smaller parts with one clear job each. Sentinel reads the state of the breakers, the contactors and the panel door. Mystique reads the energy meter and sends the readings over Wi-Fi. Apocalypse, an NVIDIA Jetson Orin Nano, runs local AI on the home network. The hardware has been finished since January 2026. I am now working on the software layer: MQTT messaging, Home Assistant integration, and the web and desktop dashboard, Magneto. I control and monitor the whole house with Magneto, my own app. It has a web version and a desktop version, and both run on my desktop computer. A tablet shows the web page or the desktop app.',
-];
+import { Link } from 'react-router-dom';
+import GitHubIcon from '@mui/icons-material/GitHub';
+import HubIcon from '@mui/icons-material/Hub';
+import MemoryIcon from '@mui/icons-material/Memory';
+import { ProjectPage } from '../ProjectPage';
 
 export const FIGURES = Object.freeze([
   Object.freeze({
@@ -26,16 +22,57 @@ export const FIGURES = Object.freeze([
 
 export function SuperIntelligentHome() {
   return (
-    <ProjectArticle
+    <ProjectPage
+      kicker="Home system"
       title="SuperIntelligentHome"
-      linkNames={['Sentinel', 'Mystique']}
-      blocks={[
-        { text: SHORT },
-        FIGURES[0],
-        { text: LONGER[0] },
-        { text: LONGER[1] },
-        FIGURES[1],
-        { text: LONGER[2] },
+      tags={['Raspberry Pi', 'ESP32-S3', 'MQTT', 'Wi-Fi', 'AI', 'NVIDIA Jetson Orin Nano']}
+      sections={[
+        {
+          icon: HubIcon,
+          iconColor: '#00e5ff',
+          heading: 'Overview',
+          paragraphs: [
+            'SuperIntelligentHome is the smart home system I designed and built for my own house. It starts in the switchboard and goes up to the software I use every day. Figure 1 shows how the parts fit together.',
+          ],
+          figure: {
+            src: FIGURES[0].src,
+            alt: FIGURES[0].alt,
+            caption: 'Figure 1 — System overview',
+            wide: true,
+          },
+        },
+        {
+          icon: MemoryIcon,
+          iconColor: '#7c4dff',
+          heading: 'How it works',
+          paragraphs: [
+            'The centre is Asteroid M. It has a Raspberry Pi, an ESP32-S3 and a relay module. In the switchboard it turns the house circuits on and off through contactors K1 to K9, and a bus contactor, KB. The Raspberry Pi also runs the MQTT broker and Home Assistant, so the parts can share data.',
+            <>
+              <Link to="/main-projects/sentinel">Sentinel</Link>
+              {' reads the breakers, the contactors and the panel door. '}
+              <Link to="/main-projects/mystique">Mystique</Link>
+              {' reads the energy meter and sends the readings over Wi-Fi. Apocalypse is an NVIDIA Jetson Orin Nano that runs AI on the home network. I control and watch the house with Magneto, my own app. It has a web version and a desktop version, both on my desktop computer. A tablet shows one of them.'}
+            </>,
+          ],
+          figure: {
+            src: FIGURES[1].src,
+            alt: FIGURES[1].alt,
+            caption: 'Figure 2 — The switchboard',
+          },
+        },
+        {
+          icon: GitHubIcon,
+          iconColor: '#00e5ff',
+          heading: 'Code',
+          paragraphs: ['The code is on GitHub.'],
+          repos: [
+            {
+              href: 'https://github.com/hcm1989/Super-Intelligent-Home',
+              name: 'Super-Intelligent-Home',
+              text: 'The home system code: Magneto, Mystique, Apocalypse and the related parts.',
+            },
+          ],
+        },
       ]}
     />
   );

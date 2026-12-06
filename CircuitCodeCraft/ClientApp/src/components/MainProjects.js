@@ -1,79 +1,82 @@
 import React, { useState } from 'react';
-import {
-  Box,
-  Drawer,
-  List,
-  ListItemButton,
-  ListItemIcon,
-  ListItemText,
-  Typography,
-  Collapse,
-  IconButton,
-} from '@mui/material';
-import ExpandLess from '@mui/icons-material/ExpandLess';
-import ExpandMore from '@mui/icons-material/ExpandMore';
-import ArrowLeft from '@mui/icons-material/ArrowLeft';
-import ArrowRight from '@mui/icons-material/ArrowRight';
+import { Box, Drawer, IconButton } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { ElectricBolt, Computer, Code } from '@mui/icons-material';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { NavbarBrand } from 'reactstrap';
 import { catalog } from '../projects/catalog';
+import { publicSrc } from '../publicSrc';
 import './MainProjects.css';
 
 export { MainProjectsWithNavigate as MainProjects };
 
-const fullDrawerWidth = 260;
-const miniDrawerWidth = 68;
+const DRAWER_WIDTH = 280;
+const HOME_SLUG = 'superintelligenthome';
+const CHILD_SLUGS = ['mystique', 'sentinel'];
 
-const ICONS = {
-  electrical: ElectricBolt,
-  computer: Computer,
-  software: Code,
-};
+function ProjectLink({ project, pathname, onNavigate }) {
+  const current = pathname === project.href;
+  return (
+    <Link
+      to={project.href}
+      className={current ? 'project-link is-current' : 'project-link'}
+      aria-current={current ? 'page' : undefined}
+      onClick={onNavigate}
+    >
+      {project.title}
+    </Link>
+  );
+}
 
-const ICON_COLOR = {
-  electrical: '#ffca28',
-  computer: '#00e5ff',
-  software: '#00e676',
-};
+function ProjectNav({ projects, pathname, onNavigate }) {
+  const bySlug = Object.fromEntries(projects.map((project) => [project.slug, project]));
+  const home = bySlug[HOME_SLUG];
+  const children = CHILD_SLUGS.map((slug) => bySlug[slug]).filter(Boolean);
+  const rest = projects.filter(
+    (project) => project.slug !== HOME_SLUG && !CHILD_SLUGS.includes(project.slug),
+  );
+  const childCurrent = children.some((project) => project.href === pathname);
+
+  return (
+    <nav className="project-nav" aria-label="Projects">
+      <Link to="/" className="project-nav-home" onClick={onNavigate}>
+        <img src={publicSrc('/circuitCodeCraft.ico')} alt="" width="33" height="28" />
+        <span>Home</span>
+      </Link>
+
+      <p className="project-nav-kicker">Projects</p>
+
+      <ul className="project-list">
+        {home ? (
+          <li className={childCurrent ? 'project-branch is-open' : 'project-branch'}>
+            <ProjectLink project={home} pathname={pathname} onNavigate={onNavigate} />
+            <ul className="project-sublist">
+              {children.map((project) => (
+                <li key={project.slug}>
+                  <ProjectLink project={project} pathname={pathname} onNavigate={onNavigate} />
+                </li>
+              ))}
+            </ul>
+          </li>
+        ) : null}
+        {rest.map((project) => (
+          <li key={project.slug}>
+            <ProjectLink project={project} pathname={pathname} onNavigate={onNavigate} />
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
 function MainProjectsWithNavigate() {
   const location = useLocation();
-  const sections = catalog.sections().filter((section) => section.projects.length > 0);
-  const [manualOpen, setManualOpen] = useState({ computer: true });
-  const [isDrawerMinimized, setIsDrawerMinimized] = useState(false);
+  const projects = catalog.sections().flatMap((section) => section.projects);
   const [drawerOpen, setDrawerOpen] = useState(false);
-
   const isMobile = useMediaQuery('(max-width: 768px)');
-  const drawerWidth = isDrawerMinimized ? miniDrawerWidth : fullDrawerWidth;
 
-  const sectionIsOpen = (section) => {
-    if (Object.prototype.hasOwnProperty.call(manualOpen, section.id)) {
-      return manualOpen[section.id];
-    }
-    return section.projects.some((project) => project.href === location.pathname);
-  };
-
-  const toggleSection = (section) => {
-    if (isDrawerMinimized) {
-      return;
-    }
-    setManualOpen((current) => ({
-      ...current,
-      [section.id]: !sectionIsOpen(section),
-    }));
-  };
-
-  const handleDrawerClose = () => setDrawerOpen(false);
-  const handleDrawerOpen = () => setDrawerOpen(true);
-
-  const toggleMinimize = () => {
-    setIsDrawerMinimized(!isDrawerMinimized);
-  };
+  const closeDrawer = () => setDrawerOpen(false);
 
   return (
     <Box
@@ -83,147 +86,26 @@ function MainProjectsWithNavigate() {
       <Drawer
         variant={isMobile ? 'temporary' : 'permanent'}
         open={isMobile ? drawerOpen : true}
-        onClose={isMobile ? handleDrawerClose : undefined}
-        className={isDrawerMinimized && !isMobile ? 'drawer-minimized' : ''}
+        onClose={isMobile ? closeDrawer : undefined}
         sx={{
-          width: isMobile ? fullDrawerWidth : drawerWidth,
+          width: isMobile ? DRAWER_WIDTH : DRAWER_WIDTH,
           flexShrink: 0,
           '& .MuiDrawer-paper': {
-            width: isMobile ? fullDrawerWidth : drawerWidth,
+            width: DRAWER_WIDTH,
             boxSizing: 'border-box',
             color: '#e8f4ff',
-            transition: 'width 0.3s ease',
           },
         }}
       >
-        <Box
-          className="drawer-brand"
-          sx={{
-            p: 1.5,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: isDrawerMinimized ? 'center' : 'flex-start',
-            gap: 1,
-            borderBottom: '1px solid rgba(0,229,255,0.12)',
-            minHeight: 64,
-          }}
-        >
-          <NavbarBrand tag={Link} to="/" className="custom-navbar-brand">
-            <img
-              src="/circuitCodeCraft.ico"
-              alt="Circuit Code Craft"
-              style={{ width: 33, height: 28 }}
-            />
-            {!isDrawerMinimized && (
-              <span
-                style={{
-                  fontFamily: 'Orbitron, sans-serif',
-                  fontSize: '0.75rem',
-                  letterSpacing: '0.06em',
-                  color: '#e8f4ff',
-                  marginLeft: 8,
-                }}
-              >
-                Projects
-              </span>
-            )}
-          </NavbarBrand>
-        </Box>
-
-        <List sx={{ px: isDrawerMinimized ? 0.5 : 1, pt: 1 }}>
-          {!isDrawerMinimized && (
-            <Typography className="drawer-section-label" sx={{ px: 1.5, pt: 1.5, pb: 1 }}>
-              Domains
-            </Typography>
-          )}
-
-          {sections.map((section) => {
-            const Icon = ICONS[section.id];
-            const open = sectionIsOpen(section);
-            const sectionSelected = section.projects.some((project) => project.href === location.pathname);
-            return (
-              <React.Fragment key={section.id}>
-                <ListItemButton
-                  onClick={() => toggleSection(section)}
-                  className="menu-item"
-                  selected={sectionSelected}
-                  sx={{
-                    mx: isDrawerMinimized ? 0 : 0.5,
-                    justifyContent: isDrawerMinimized ? 'center' : 'flex-start',
-                  }}
-                >
-                  <ListItemIcon
-                    sx={{
-                      minWidth: isDrawerMinimized ? 'auto' : 36,
-                      display: 'flex',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    {Icon ? <Icon sx={{ color: ICON_COLOR[section.id] }} /> : null}
-                  </ListItemIcon>
-                  {!isDrawerMinimized && <ListItemText primary={section.title} />}
-                  {!isDrawerMinimized && (
-                    open ? <ExpandLess sx={{ color: '#8ba3b8' }} /> : <ExpandMore sx={{ color: '#8ba3b8' }} />
-                  )}
-                </ListItemButton>
-
-                {!isDrawerMinimized && (
-                  <Collapse in={open} timeout="auto" unmountOnExit>
-                    <List component="div" disablePadding sx={{ position: 'relative', pl: 1 }}>
-                      <Box
-                        sx={{
-                          position: 'absolute',
-                          left: 28,
-                          top: 4,
-                          bottom: 4,
-                          width: 2,
-                          borderRadius: 1,
-                          background: 'linear-gradient(180deg, #00e5ff55, #7c4dff44)',
-                        }}
-                      />
-                      {section.projects.map((project) => (
-                        <ListItemButton
-                          key={project.slug}
-                          className="submenu-item"
-                          sx={{ pl: 2, mx: 2.5, my: 0.25 }}
-                          component={Link}
-                          to={project.href}
-                          selected={location.pathname === project.href}
-                          onClick={isMobile ? handleDrawerClose : undefined}
-                        >
-                          <ListItemText primary={project.title} />
-                        </ListItemButton>
-                      ))}
-                    </List>
-                  </Collapse>
-                )}
-              </React.Fragment>
-            );
-          })}
-        </List>
-
-        {!isMobile && (
-          <Box
-            sx={{
-              position: 'fixed',
-              bottom: 16,
-              left: isDrawerMinimized ? miniDrawerWidth / 2 - 18 : fullDrawerWidth - 48,
-              zIndex: 1301,
-              transition: 'left 0.3s ease',
-            }}
-          >
-            <IconButton onClick={toggleMinimize} className="drawer-toggle-btn" size="small">
-              {isDrawerMinimized ? <ArrowRight /> : <ArrowLeft />}
-            </IconButton>
-          </Box>
-        )}
+        <ProjectNav
+          projects={projects}
+          pathname={location.pathname}
+          onNavigate={isMobile ? closeDrawer : undefined}
+        />
       </Drawer>
 
       {!isMobile && (
-        <Box
-          className="projects-divider"
-          sx={{ left: drawerWidth, transition: 'left 0.3s ease' }}
-        />
+        <Box className="projects-divider" sx={{ left: DRAWER_WIDTH }} />
       )}
 
       <Box
@@ -232,34 +114,25 @@ function MainProjectsWithNavigate() {
         sx={{
           flexGrow: 1,
           p: { xs: 2, md: 3 },
-          width: isMobile ? '100%' : `calc(100% - ${drawerWidth}px)`,
-          transition: 'width 0.3s ease',
+          width: isMobile ? '100%' : `calc(100% - ${DRAWER_WIDTH}px)`,
         }}
       >
         {isMobile && (
           <AppBar position="fixed" className="projects-appbar" elevation={0}>
             <Toolbar>
-              <IconButton edge="start" color="inherit" onClick={handleDrawerOpen} sx={{ mr: 1.5, color: '#00e5ff' }}>
+              <IconButton
+                edge="start"
+                color="inherit"
+                aria-label="Open projects menu"
+                onClick={() => setDrawerOpen(true)}
+                sx={{ mr: 1.5, color: '#00e5ff' }}
+              >
                 <MenuIcon />
               </IconButton>
-              <NavbarBrand tag={Link} to="/" className="custom-navbar-brand">
-                <img
-                  src="/circuitCodeCraft.ico"
-                  alt="Circuit Code Craft"
-                  style={{ width: 33, height: 28 }}
-                />
-                <span
-                  style={{
-                    fontFamily: 'Orbitron, sans-serif',
-                    fontSize: '0.8rem',
-                    letterSpacing: '0.06em',
-                    marginLeft: 8,
-                    color: '#e8f4ff',
-                  }}
-                >
-                  CircuitCodeCraft
-                </span>
-              </NavbarBrand>
+              <Link to="/" className="project-nav-home project-nav-home-bar">
+                <img src={publicSrc('/circuitCodeCraft.ico')} alt="" width="33" height="28" />
+                <span>CircuitCodeCraft</span>
+              </Link>
             </Toolbar>
           </AppBar>
         )}

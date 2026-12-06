@@ -1,5 +1,3 @@
-'use strict';
-
 const DISCIPLINES = Object.freeze([
   Object.freeze({ id: 'electrical', title: 'Electrical' }),
   Object.freeze({ id: 'computer', title: 'Computer' }),

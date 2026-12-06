@@ -42,6 +42,87 @@
   box-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
 }
 
+.hvac-copy {
+  margin: 0 0 1rem;
+  color: #c5d5e4;
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.hvac-copy a {
+  color: #00e5ff;
+  text-decoration: none;
+}
+
+.hvac-copy a:hover {
+  color: #80f0ff;
+  text-shadow: none;
+}
+
+.hvac-copy-last {
+  margin-bottom: 0;
+}
+
+.hvac-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.hvac-figure img.figure-img {
+  width: 100%;
+  max-width: 420px;
+}
+
+.hvac-figure img.figure-img.hvac-figure-wide {
+  max-width: 700px;
+}
+
+.repo-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.repo-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  background: rgba(8, 12, 22, 0.55);
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.repo-link:hover {
+  color: inherit;
+  text-shadow: none;
+  border-color: #00e5ff;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.16);
+  transform: translateY(-2px);
+}
+
+.repo-link:focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: 3px;
+}
+
+.repo-name {
+  font-family: "Orbitron", system-ui, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: #00e5ff;
+  overflow-wrap: anywhere;
+}
+
+.repo-text {
+  color: #c5d5e4;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
 .stack-badge-row {
   display: flex;
   flex-wrap: wrap;
