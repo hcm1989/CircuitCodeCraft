@@ -13,10 +13,16 @@ export const FIGURES = Object.freeze([
     maxWidth: 1600,
   }),
   Object.freeze({
-    src: '/images/superintelligenthome-photo.jpg',
+    src: '/images/superintelligenthome-switchboard-before.jpg',
+    title: 'The switchboard before SuperIntelligentHome',
+    alt: 'Wooden cabinet with a cork back. Keys hang at the top. A single breaker sits on the left and a small row of breakers sits on the right, with grey conduit leaving the bottom.',
+    maxWidth: 1400,
+  }),
+  Object.freeze({
+    src: '/images/superintelligenthome-switchboard.jpg',
     title: 'The SuperIntelligentHome switchboard',
-    alt: 'Open switchboard in a wooden box. At the top left are three clear boxes with electronics. On the right are rows of labelled breakers and contactors, a power supply and a lot of wiring.',
-    maxWidth: 1149,
+    alt: 'The same wooden cabinet after the system was built. Three clear boxes glow blue and red above the original breaker. A large panel on the right holds rows of breakers behind a smoked cover.',
+    maxWidth: 1600,
   }),
 ]);
 
@@ -46,7 +52,7 @@ export function SuperIntelligentHome() {
           iconColor: '#7c4dff',
           heading: 'How it works',
           paragraphs: [
-            'The centre is Asteroid M. It has a Raspberry Pi, an ESP32-S3 and a relay module. In the switchboard it turns the house circuits on and off through contactors K1 to K9, and a bus contactor, KB. The Raspberry Pi also runs the MQTT broker and Home Assistant, so the parts can share data.',
+            'The centre is Asteroid M. It has a Raspberry Pi, an ESP32-S3 and a relay module. In the switchboard it turns the house circuits on and off through contactors K1 to K9, and a bus contactor, KB. The Raspberry Pi also runs the MQTT broker and Home Assistant, so the parts can share data. Figure 2 shows the cabinet before the system. Figure 3 shows the same cabinet now.',
             <>
               <Link to="/main-projects/sentinel">Sentinel</Link>
               {' reads the breakers, the contactors and the panel door. '}
@@ -54,11 +60,18 @@ export function SuperIntelligentHome() {
               {' reads the energy meter and sends the readings over Wi-Fi. Apocalypse is an NVIDIA Jetson Orin Nano that runs AI on the home network. I control and watch the house with Magneto, my own app. It has a web version and a desktop version, both on my desktop computer. A tablet shows one of them.'}
             </>,
           ],
-          figure: {
-            src: FIGURES[1].src,
-            alt: FIGURES[1].alt,
-            caption: 'Figure 2 — The switchboard',
-          },
+          figures: [
+            {
+              src: FIGURES[1].src,
+              alt: FIGURES[1].alt,
+              caption: 'Figure 2 — How it started',
+            },
+            {
+              src: FIGURES[2].src,
+              alt: FIGURES[2].alt,
+              caption: 'Figure 3 — The switchboard',
+            },
+          ],
         },
         {
           icon: GitHubIcon,

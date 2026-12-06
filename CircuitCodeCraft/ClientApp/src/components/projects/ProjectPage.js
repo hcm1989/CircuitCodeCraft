@@ -89,9 +89,10 @@ export function ProjectPage({ kicker, title, tags = [], sections }) {
         const Icon = section.icon;
         const lastParagraph = section.paragraphs.length - 1;
         const isLast = index === sections.length - 1;
+        const figures = section.figures || (section.figure ? [section.figure] : []);
         return (
           <React.Fragment key={section.heading}>
-            <Box className="tech-card" sx={{ mb: isLast && !section.figure ? 0 : 4 }}>
+            <Box className="tech-card" sx={{ mb: isLast && figures.length === 0 ? 0 : 4 }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
                 {Icon ? <Icon sx={{ color: section.iconColor || '#00e5ff', fontSize: 22 }} /> : null}
                 <Typography
@@ -130,20 +131,20 @@ export function ProjectPage({ kicker, title, tags = [], sections }) {
                 </div>
               ) : null}
             </Box>
-            {section.figure ? (
-              <figure className="figure hvac-figure">
+            {figures.map((figure) => (
+              <figure key={figure.src} className="figure hvac-figure">
                 <img
-                  src={publicSrc(section.figure.src)}
+                  src={publicSrc(figure.src)}
                   className={
-                    section.figure.wide
+                    figure.wide
                       ? 'figure-img img-fluid rounded hvac-figure-wide'
                       : 'figure-img img-fluid rounded'
                   }
-                  alt={section.figure.alt}
+                  alt={figure.alt}
                 />
-                <figcaption className="figure-caption">{section.figure.caption}</figcaption>
+                <figcaption className="figure-caption">{figure.caption}</figcaption>
               </figure>
-            ) : null}
+            ))}
           </React.Fragment>
         );
       })}
