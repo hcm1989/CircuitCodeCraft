@@ -54,12 +54,12 @@ function sections() {
 
 function projectRoutes() {
   const projects = sections().flatMap((section) => section.projects);
-  const first = projects[0];
+  const entry = projects.find((project) => project.slug === 'superintelligenthome') || projects[0];
   const index = {
     key: 'index',
     index: true,
     path: null,
-    element: first ? <Navigate to={first.slug} replace /> : null,
+    element: entry ? <Navigate to={entry.slug} replace /> : null,
   };
   const children = FINISHED.map((project) => ({
     key: project.slug,
