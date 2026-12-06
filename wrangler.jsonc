@@ -1,0 +1,11 @@
+{
+  "name": "circuitcodecraft",
+  "compatibility_date": "2026-12-06",
+  "build": {
+    "command": "npm ci --prefix CircuitCodeCraft/ClientApp && npm run build --prefix CircuitCodeCraft/ClientApp"
+  },
+  "assets": {
+    "directory": "./CircuitCodeCraft/ClientApp/build",
+    "not_found_handling": "single-page-application"
+  }
+}
