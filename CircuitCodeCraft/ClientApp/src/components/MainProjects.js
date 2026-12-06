@@ -13,7 +13,7 @@ export { MainProjectsWithNavigate as MainProjects };
 
 const DRAWER_WIDTH = 280;
 const HOME_SLUG = 'superintelligenthome';
-const CHILD_SLUGS = ['mystique', 'sentinel'];
+const CHILD_SLUGS = ['sabretooth', 'mystique', 'sentinel'];
 
 function ProjectLink({ project, pathname, onNavigate }) {
   const current = pathname === project.href;

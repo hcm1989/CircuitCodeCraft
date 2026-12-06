@@ -2,6 +2,7 @@ import React from 'react';
 import { Navigate } from 'react-router-dom';
 import { Mystique, FIGURES as mystiqueFigures } from '../components/projects/computer/Mystique';
 import { OgooueHvac } from '../components/projects/computer/OgooueHvac';
+import { Sabretooth, FIGURES as sabretoothFigures } from '../components/projects/computer/Sabretooth';
 import { SuperIntelligentHome, FIGURES as homeFigures } from '../components/projects/computer/SuperIntelligentHome';
 import { Sentinel, FIGURES as sentinelFigures } from '../components/projects/electrical/Sentinel';
 import { DISCIPLINES, PROJECTS_PATH, defineProject } from './defineProject';
@@ -13,6 +14,13 @@ const FINISHED = Object.freeze([
     discipline: 'computer',
     images: homeFigures,
     Page: SuperIntelligentHome,
+  }),
+  defineProject({
+    slug: 'sabretooth',
+    title: 'Sabretooth',
+    discipline: 'computer',
+    images: sabretoothFigures,
+    Page: Sabretooth,
   }),
   defineProject({
     slug: 'mystique',
