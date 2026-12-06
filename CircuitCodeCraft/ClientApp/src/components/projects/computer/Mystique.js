@@ -1,13 +1,8 @@
 import React from 'react';
-import { ProjectArticle } from '../ProjectArticle';
-
-const SHORT = 'Mystique is a small energy monitoring device I built for SuperIntelligentHome. An ESP-01 with an RS485 module reads the Socomec Countis E03 energy meter over Modbus, about every 10 seconds. It then sends power, voltage, current, frequency and energy over Wi-Fi using MQTT.';
-
-const LONGER = [
-  'Mystique is the part of SuperIntelligentHome that measures the energy used in my house. I built it to read the Socomec Countis E03 energy meter and share its data with the rest of the system.',
-  'The device uses an ESP-01 with a MAX485 module. It talks to the meter over Modbus RTU (19200 baud, 8N1), using function code 3, and asks for new values about every 10 seconds.',
-  'Mystique then publishes the readings over Wi-Fi using MQTT: power in watts, voltage in volts, current in amps, frequency in hertz and energy in watt-hours. This gives the rest of SuperIntelligentHome live energy data to work with.',
-];
+import { Link } from 'react-router-dom';
+import BoltIcon from '@mui/icons-material/Bolt';
+import SettingsInputAntennaIcon from '@mui/icons-material/SettingsInputAntenna';
+import { ProjectPage } from '../ProjectPage';
 
 export const FIGURES = Object.freeze([
   Object.freeze({
@@ -20,13 +15,37 @@ export const FIGURES = Object.freeze([
 
 export function Mystique() {
   return (
-    <ProjectArticle
+    <ProjectPage
+      kicker="Energy"
       title="Mystique"
-      linkNames={['SuperIntelligentHome']}
-      blocks={[
-        { text: SHORT },
-        FIGURES[0],
-        ...LONGER.map((text) => ({ text })),
+      tags={['ESP-01', 'Modbus', 'MQTT', 'Wi-Fi']}
+      sections={[
+        {
+          icon: BoltIcon,
+          iconColor: '#ffca28',
+          heading: 'Overview',
+          paragraphs: [
+            <>
+              {'Mystique is the part of '}
+              <Link to="/main-projects/superintelligenthome">SuperIntelligentHome</Link>
+              {' that measures the energy used in my house. It reads the Socomec Countis E03 meter and sends the readings to the rest of the system.'}
+            </>,
+          ],
+          figure: {
+            src: FIGURES[0].src,
+            alt: FIGURES[0].alt,
+            caption: 'Figure 1 — Mystique energy meter reader',
+          },
+        },
+        {
+          icon: SettingsInputAntennaIcon,
+          iconColor: '#00e5ff',
+          heading: 'How it reads the meter',
+          paragraphs: [
+            'The device uses an ESP-01 with a MAX485 module. It talks to the meter over Modbus RTU, at 19200 baud, 8N1, using function code 3. It asks for new values about every 10 seconds.',
+            'It then sends the readings over Wi-Fi with MQTT: power in watts, voltage in volts, current in amps, frequency in hertz, and energy in watt-hours.',
+          ],
+        },
       ]}
     />
   );

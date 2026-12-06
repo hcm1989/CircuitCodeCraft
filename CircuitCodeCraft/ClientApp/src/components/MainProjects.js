@@ -6,38 +6,65 @@ import Toolbar from '@mui/material/Toolbar';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { catalog } from '../projects/catalog';
+import { publicSrc } from '../publicSrc';
 import './MainProjects.css';
 
 export { MainProjectsWithNavigate as MainProjects };
 
 const DRAWER_WIDTH = 280;
+const HOME_SLUG = 'superintelligenthome';
+const CHILD_SLUGS = ['mystique', 'sentinel'];
+
+function ProjectLink({ project, pathname, onNavigate }) {
+  const current = pathname === project.href;
+  return (
+    <Link
+      to={project.href}
+      className={current ? 'project-link is-current' : 'project-link'}
+      aria-current={current ? 'page' : undefined}
+      onClick={onNavigate}
+    >
+      {project.title}
+    </Link>
+  );
+}
 
 function ProjectNav({ projects, pathname, onNavigate }) {
+  const bySlug = Object.fromEntries(projects.map((project) => [project.slug, project]));
+  const home = bySlug[HOME_SLUG];
+  const children = CHILD_SLUGS.map((slug) => bySlug[slug]).filter(Boolean);
+  const rest = projects.filter(
+    (project) => project.slug !== HOME_SLUG && !CHILD_SLUGS.includes(project.slug),
+  );
+  const childCurrent = children.some((project) => project.href === pathname);
+
   return (
     <nav className="project-nav" aria-label="Projects">
       <Link to="/" className="project-nav-home" onClick={onNavigate}>
-        <img src="/circuitCodeCraft.ico" alt="" width="33" height="28" />
+        <img src={publicSrc('/circuitCodeCraft.ico')} alt="" width="33" height="28" />
         <span>Home</span>
       </Link>
 
       <p className="project-nav-kicker">Projects</p>
 
       <ul className="project-list">
-        {projects.map((project) => {
-          const current = pathname === project.href;
-          return (
-            <li key={project.slug}>
-              <Link
-                to={project.href}
-                className={current ? 'project-link is-current' : 'project-link'}
-                aria-current={current ? 'page' : undefined}
-                onClick={onNavigate}
-              >
-                {project.title}
-              </Link>
-            </li>
-          );
-        })}
+        {home ? (
+          <li className={childCurrent ? 'project-branch is-open' : 'project-branch'}>
+            <ProjectLink project={home} pathname={pathname} onNavigate={onNavigate} />
+            <ul className="project-sublist">
+              {children.map((project) => (
+                <li key={project.slug}>
+                  <ProjectLink project={project} pathname={pathname} onNavigate={onNavigate} />
+                </li>
+              ))}
+            </ul>
+          </li>
+        ) : null}
+        {rest.map((project) => (
+          <li key={project.slug}>
+            <ProjectLink project={project} pathname={pathname} onNavigate={onNavigate} />
+          </li>
+        ))}
       </ul>
     </nav>
   );
@@ -103,7 +130,7 @@ function MainProjectsWithNavigate() {
                 <MenuIcon />
               </IconButton>
               <Link to="/" className="project-nav-home project-nav-home-bar">
-                <img src="/circuitCodeCraft.ico" alt="" width="33" height="28" />
+                <img src={publicSrc('/circuitCodeCraft.ico')} alt="" width="33" height="28" />
                 <span>CircuitCodeCraft</span>
               </Link>
             </Toolbar>

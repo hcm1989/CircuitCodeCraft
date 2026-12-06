@@ -101,6 +101,18 @@
   outline-offset: 2px;
 }
 
+.project-sublist {
+  list-style: none;
+  margin: 0.1rem 0 0.45rem 1.15rem;
+  padding: 0.15rem 0 0.15rem 0.7rem;
+  border-left: 1px solid rgba(0, 229, 255, 0.28);
+}
+
+.project-sublist .project-link {
+  font-size: 0.9rem;
+  padding: 0.45rem 0.7rem;
+}
+
 .MuiDrawer-paper {
   overflow-x: hidden;
   transition: width 0.3s ease;

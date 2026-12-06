@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import { Collapse, Navbar, NavbarBrand, NavbarToggler, NavItem, NavLink } from 'reactstrap';
 import { Link, NavLink as RouterNavLink } from 'react-router-dom';
 import { PROJECTS_PATH } from '../projects/defineProject';
+import { publicSrc } from '../publicSrc';
 import './NavMenu.css';
 
 export class NavMenu extends Component {
@@ -28,7 +29,7 @@ export class NavMenu extends Component {
         <Navbar className="navbar-expand-sm navbar-toggleable-sm" container dark>
           <NavbarBrand tag={Link} to="/" className="custom-navbar-brand">
             <img
-              src="/circuitCodeCraft.ico"
+              src={publicSrc('/circuitCodeCraft.ico')}
               alt="Circuit Code Craft"
             />
             <span className="brand-text">CircuitCodeCraft</span>

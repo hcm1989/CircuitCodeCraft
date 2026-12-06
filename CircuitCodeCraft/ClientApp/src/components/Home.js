@@ -3,12 +3,13 @@ import Avatar from '@mui/material/Avatar';
 import { Container, Typography, Box, Button } from '@mui/material';
 import { ArrowForward, GitHub, PrecisionManufacturing, X } from '@mui/icons-material';
 import { Link as RouterLink } from 'react-router-dom';
+import { publicSrc } from '../publicSrc';
 
 const spectrum = [
-  { label: 'AI', accent: '#7c4dff' },
+  { label: 'Energy', accent: '#7c4dff' },
   { label: 'Embedded', accent: '#00e5ff' },
-  { label: 'IoT', accent: '#40c4ff' },
-  { label: 'Energy', accent: '#ffca28' },
+  { label: 'Communication Protocols', accent: '#40c4ff' },
+  { label: 'AI', accent: '#ffca28' },
   { label: '3D Print', accent: '#ff2e97' },
   { label: 'HVAC', accent: '#00e676' },
 ];
@@ -85,7 +86,7 @@ export class Home extends Component {
           <Box className="avatar-glow" sx={{ mb: 3, mx: 'auto' }}>
             <Avatar
               alt="Hélder Mateus"
-              src="/images/IMG_20250718_100917_resized_1.jpg"
+              src={publicSrc('/images/IMG_20250718_100917_resized_1.jpg')}
               sx={{
                 width: { xs: 140, md: 180 },
                 height: { xs: 140, md: 180 },
@@ -138,7 +139,7 @@ export class Home extends Component {
           <div className="hero-line" />
 
           <p className="lead-copy">
-            I work with AI, embedded systems, IoT, energy, 3D printing, and HVAC.
+            I work with AI, embedded systems, communication protocols, energy, 3D printing, and HVAC.
             I like to bring these areas together in real systems.
           </p>
 
